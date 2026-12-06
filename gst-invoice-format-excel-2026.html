@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST Invoice Format in Excel 2026: Mandatory Fields and GST 2.0 Rates | Kanakku Sheets</title>
+<meta name="description" content="GST invoice format in Excel for 2026: Rule 46 mandatory fields, GST 2.0 rates (5%, 18%, 40%), CGST/SGST/IGST formulas and a worked example.">
+<link rel="canonical" href="https://kanakku-sheets.netlify.app/gst-invoice-format-excel-2026.html">
+<meta property="og:title" content="GST Invoice Format in Excel 2026: Mandatory Fields and GST 2.0 Rates | Kanakku Sheets">
+<meta property="og:description" content="GST invoice format in Excel for 2026: Rule 46 mandatory fields, GST 2.0 rates (5%, 18%, 40%), CGST/SGST/IGST formulas and a worked example.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kanakku-sheets.netlify.app/gst-invoice-format-excel-2026.html">
+<meta name="theme-color" content="#0F4A37">
+<meta name="google-site-verification" content="VyTBWdYrG0YWo4KMHCA8qRo0Wnt52155ubO1iBd_K5U" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › GST Invoice Format in Excel 2026: Mandatory Fields and GST 2.0 Rates</nav>
+<div class="doc article"><article>
+<h1>GST Invoice Format in Excel 2026: Mandatory Fields and GST 2.0 Rates</h1>
+<p class="lead"><strong>Short answer:</strong> A valid GST tax invoice must carry the 16-odd details listed in Rule 46 of the CGST Rules, and from 22 September 2025 most goods fall in just two slabs: 5% and 18%, with 40% kept for a small list of luxury and sin goods. You can build a compliant invoice in Excel with one table and three formulas. The example below shows how.</p>
+
+<h2>What changed with GST 2.0</h2>
+<p>On the GST Council's recommendation, the government cut the four main slabs (5%, 12%, 18%, 28%) down to two from <strong>22 September 2025</strong>:</p>
+<ul>
+<li><strong>5%</strong> covers essentials and most items that were at 12% before, for example pressure cookers, umbrellas, bicycles and toothpaste.</li>
+<li><strong>18%</strong> is the standard rate. It now includes most items that were at 28%, for example air conditioners, cement and small cars.</li>
+<li><strong>40%</strong> applies to a short list of luxury and sin goods such as pan masala, aerated drinks, high-end cars and yachts.</li>
+<li><strong>Nil</strong> applies to items such as certain life-saving drugs and individual life and health insurance premiums.</li>
+</ul>
+<p>Tobacco products have their own transition rules, so check the current notification before billing them. For everything else, the practical change is simple. If your old invoice template has 12% or 28% in the rate dropdown, update the dropdown and re-check the rate for every item in your list.</p>
+
+<h2>Mandatory fields on a GST invoice (Rule 46)</h2>
+<p>Your Excel invoice must show:</p>
+<ol>
+<li>Your name, address and GSTIN</li>
+<li>Invoice number of up to <strong>16 characters</strong>, unique within the financial year. Letters, numbers, hyphen (-) and slash (/) are allowed, for example <code>KS/26-27/0001</code></li>
+<li>Invoice date</li>
+<li>Buyer's name, address and GSTIN (if registered)</li>
+<li>For an unregistered buyer with a bill of <strong>₹50,000 or more</strong>, the buyer's name, address, delivery address, and state name and code</li>
+<li>HSN code for goods, or SAC code for services</li>
+<li>Description, quantity and unit (Nos, Kg, Mtr…)</li>
+<li>Taxable value after discount</li>
+<li>Rate and amount of CGST, SGST/UTGST or IGST, and of any cess</li>
+<li>Place of supply with state name, for inter-state sales</li>
+<li>Delivery address, if it differs from the place of supply</li>
+<li>Whether tax is payable on reverse charge</li>
+<li>Signature or digital signature of the supplier or authorised person</li>
+</ol>
+<p><strong>How many HSN digits?</strong> If your aggregate turnover in the previous year was up to ₹5 crore, use 4 digits. HSN is optional on B2C bills in this case. Above ₹5 crore, use 6 digits.</p>
+<p><strong>E-invoicing:</strong> If your aggregate turnover in any year since 2017-18 crossed <strong>₹5 crore</strong>, B2B invoices must be generated through the e-invoice system (IRN and QR code). An Excel invoice alone is not enough for those bills.</p>
+
+<h2>Worked example: one invoice, two GST rates</h2>
+<p>A Chennai trader sells 10 pressure cookers at ₹1,200 each (5%) and 1 air conditioner at ₹32,000 (18%).</p>
+<table>
+<thead><tr><th>Item</th><th>Qty</th><th>Rate (₹)</th><th>Taxable value (₹)</th><th>GST %</th><th>Buyer in Tamil Nadu: CGST + SGST (₹)</th><th>Buyer in Karnataka: IGST (₹)</th></tr></thead>
+<tbody>
+<tr><td>Pressure cooker</td><td>10</td><td>1,200</td><td>12,000</td><td>5%</td><td>300 + 300</td><td>600</td></tr>
+<tr><td>Air conditioner</td><td>1</td><td>32,000</td><td>32,000</td><td>18%</td><td>2,880 + 2,880</td><td>5,760</td></tr>
+<tr><td colspan="3"><strong>Total</strong></td><td><strong>44,000</strong></td><td></td><td><strong>6,360</strong></td><td><strong>6,360</strong></td></tr>
+</tbody>
+</table>
+<p>Either way the invoice total is <strong>₹50,360</strong>. Only the split changes. Within the state, the rate is halved between CGST and SGST (2.5% + 2.5% or 9% + 9%). For a sale to another state, the full rate goes to IGST.</p>
+
+<h2>The three Excel formulas you need</h2>
+<p>Put your GSTIN in cell <code>B2</code> and the buyer's GSTIN in <code>B5</code>. The first two digits of a GSTIN are the state code (33 is Tamil Nadu, 29 is Karnataka). For a line item where quantity is in <code>C10</code>, rate in <code>D10</code> and GST % in <code>F10</code>:</p>
+<ul>
+<li><strong>Taxable value (E10):</strong> <code>=ROUND(C10*D10,2)</code></li>
+<li><strong>CGST and SGST (G10, H10):</strong> <code>=IF(LEFT($B$2,2)=LEFT($B$5,2),ROUND(E10*F10/2,2),0)</code></li>
+<li><strong>IGST (I10):</strong> <code>=IF(LEFT($B$2,2)&lt;&gt;LEFT($B$5,2),ROUND(E10*F10,2),0)</code></li>
+</ul>
+<p>For the GST % column, use Data → Data Validation → List with <code>0%,5%,18%,40%</code> so nobody types an old rate by mistake. This GSTIN shortcut works for normal sales of goods delivered to the buyer's state. If the buyer is unregistered, or the goods are delivered somewhere else, pick the place-of-supply state from a dropdown instead.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Reusing an invoice number, or restarting at 0001 in the middle of a financial year</li>
+<li>Charging IGST on a local sale, or CGST + SGST on an inter-state sale. Tax paid under the wrong head has to be paid again under the right one, and the refund comes later</li>
+<li>Leaving 12% or 28% in an old template after 22 September 2025</li>
+<li>Rounding each tax line differently from the invoice total</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Is an invoice made in Excel valid under GST?</h3>
+<p>Yes, if it shows every Rule 46 field and you are below the e-invoicing threshold. Businesses above ₹5 crore aggregate turnover must also generate an IRN for B2B invoices.</p>
+<h3>Do I need to show HSN codes on bills to walk-in customers?</h3>
+<p>If your previous year's aggregate turnover was up to ₹5 crore, HSN is optional on invoices to unregistered buyers. Above ₹5 crore, show 6-digit HSN on all invoices.</p>
+<h3>Is the 12% GST rate still used?</h3>
+<p>For most goods, no. About 99% of items at 12% moved to 5% on 22 September 2025, but always confirm the rate for your specific HSN in the current CBIC rate notification.</p>
+
+<p>Skip the setup: the <a href="gst-billing-excel-template.html">GST Billing Kit 2026 (₹299)</a> has this invoice, a sales register and a GSTR-1 summary ready. Just need a simple bill? Get the <a href="index.html#free">free GST Invoice Lite</a>.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html">CBIC: Rule 46, CGST Rules (Tax invoice)</a></li>
+<li><a href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/sep/doc202594628401.pdf">PIB: Next-generation GST reforms (September 2025)</a></li>
+<li><a href="https://www.taxheal.com/?p=104997">Notification No. 9/2025-Central Tax (Rate), new CGST rates from 22.09.2025</a></li>
+<li><a href="https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-78-central-tax-english-2020.pdf">Notification No. 78/2020-Central Tax (HSN digits on invoices)</a></li>
+<li><a href="https://taxmann.com/post/blog/threshold-limit-for-generating-e-invoices-is-reduced-to-5-crores-notification">Notification No. 10/2023-Central Tax (e-invoicing threshold of ₹5 crore)</a></li>
+<li><a href="https://cleartax.in/s/next-generation-gst-reforms">ClearTax: GST 2.0 rate changes and item examples</a></li>
+</ul>
+<p class="disclaimer"><em>Verify against official notifications before filing. Not tax advice.</em></p>
+</article>
+
+<div class="cta-box"><b>Save time with a ready-made template</b><p>GST Billing Kit 2026: sample data, Start Here sheet, works in Excel and Google Sheets.</p><a class="btn warm" href="gst-billing-excel-template.html">See the template</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Templates</h4><ul><li><a href="gst-billing-excel-template.html">GST Invoice & Billing</a></li><li><a href="cash-book-ledger-excel.html">Cash Book & Party Ledger</a></li><li><a href="tds-register-excel-2026-27.html">TDS Register</a></li><li><a href="budget-emi-planner-excel.html">Personal Budget & EMI Calculator</a></li><li><a href="ca-inter-study-planner-excel.html">CA Inter Study Planner</a></li><li><a href="stock-register-excel-gst.html">Stock & Inventory Register</a></li><li><a href="gstr-2b-reconciliation-excel.html">GSTR-2B Reconciliation</a></li><li><a href="msme-45-day-payment-tracker-excel.html">MSME 45-Day Payment Tracker</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by S Sumanth, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<dialog id="payDlg" class="pay">
+<button class="x" id="payClose" type="button" aria-label="Close">×</button>
+<p class="eyebrow">Pay by UPI</p>
+<h3 id="payName"></h3>
+<div class="amt" id="payAmt"></div>
+<ol>
+<li><a class="btn" id="payUpi" href="#">Pay with GPay / PhonePe / Paytm</a><span class="note">Or pay to UPI ID <b id="payId"></b> <button class="btn ghost sm" id="payCopy" type="button">Copy UPI ID</button></span></li>
+<li><a class="btn warm" id="payWa" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a><span class="note">Your download link comes on WhatsApp within a few hours (10 am – 10 pm).</span></li>
+</ol>
+</dialog>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "#"; a.addEventListener("click", function(e){ e.preventDefault(); openPay(a.dataset.name, a.dataset.price); }); }
+  });
+  var dlg = document.getElementById("payDlg");
+  function openPay(name, price){
+    var upi = "upi://pay?pa=" + encodeURIComponent(K.upi) + "&pn=" + encodeURIComponent("Kanakku Sheets") + "&am=" + price + ".00&cu=INR&tn=" + encodeURIComponent(name);
+    document.getElementById("payName").textContent = name;
+    document.getElementById("payAmt").textContent = "₹" + Number(price).toLocaleString("en-IN");
+    document.getElementById("payUpi").href = upi;
+    document.getElementById("payId").textContent = K.upi;
+    document.getElementById("payWa").href = wa("Hi, I paid ₹" + price + " by UPI for " + name + ". Payment screenshot attached. My email: ");
+    document.getElementById("payCopy").textContent = "Copy UPI ID";
+    dlg.showModal();
+  }
+  document.getElementById("payCopy").addEventListener("click", function(){
+    var b = this; navigator.clipboard.writeText(K.upi).then(function(){ b.textContent = "Copied"; }, function(){ b.textContent = K.upi; });
+  });
+  document.getElementById("payClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>

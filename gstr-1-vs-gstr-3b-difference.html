@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSTR-1 vs GSTR-3B: What Goes Where (with a Worked Example, 2026) | Kanakku Sheets</title>
+<meta name="description" content="GSTR-1 vs GSTR-3B: what each return reports, due dates, the July 2025 lock on GSTR-3B liability, late fees, and a worked Chennai example.">
+<link rel="canonical" href="https://kanakku-sheets.netlify.app/gstr-1-vs-gstr-3b-difference.html">
+<meta property="og:title" content="GSTR-1 vs GSTR-3B: What Goes Where (with a Worked Example, 2026) | Kanakku Sheets">
+<meta property="og:description" content="GSTR-1 vs GSTR-3B: what each return reports, due dates, the July 2025 lock on GSTR-3B liability, late fees, and a worked Chennai example.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kanakku-sheets.netlify.app/gstr-1-vs-gstr-3b-difference.html">
+<meta name="theme-color" content="#0F4A37">
+<meta name="google-site-verification" content="VyTBWdYrG0YWo4KMHCA8qRo0Wnt52155ubO1iBd_K5U" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › GSTR-1 vs GSTR-3B: What Goes Where (with a Worked Example, 2026)</nav>
+<div class="doc article"><article>
+<h1>GSTR-1 vs GSTR-3B: What Goes Where (with a Worked Example, 2026)</h1>
+<p class="lead"><strong>Short answer:</strong> GSTR-1 is your <strong>sales statement</strong>: it lists every invoice you issued, so your buyers can take input tax credit. GSTR-3B is your <strong>summary return and tax payment</strong>: it totals your output tax, claims your ITC and pays the balance. Since the July 2025 tax period, the sales tax in GSTR-3B is auto-filled from GSTR-1 and cannot be edited, so GSTR-1 has to be right first.</p>
+
+<h2>The difference in one table</h2>
+<table>
+<thead><tr><th></th><th>GSTR-1</th><th>GSTR-3B</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>Invoice-wise details of outward supplies (sales)</td><td>Summary of sales, ITC and tax paid</td></tr>
+<tr><td>Purchases / ITC</td><td>Not reported</td><td>Reported in Table 4</td></tr>
+<tr><td>Tax payment</td><td>No payment</td><td>Tax is paid through this return (ITC set-off plus cash)</td></tr>
+<tr><td>Who uses the data</td><td>Your B2B buyers, through their GSTR-2B</td><td>The department, for your tax liability</td></tr>
+<tr><td>Due date (monthly)</td><td>11th of the next month</td><td>20th of the next month</td></tr>
+<tr><td>Due date (QRMP, quarterly)</td><td>13th of the month after the quarter (IFF optional for B2B invoices in months 1 and 2)</td><td>22nd (Category X States, including Tamil Nadu) or 24th (Category Y) of the month after the quarter</td></tr>
+<tr><td>Correction route</td><td>GSTR-1A in the same period, or amendment in a later GSTR-1</td><td>Sales figures are locked; fix them in GSTR-1/GSTR-1A</td></tr>
+</tbody>
+</table>
+
+<h2>What goes into GSTR-1</h2>
+<ul>
+<li><strong>B2B invoices</strong> (Table 4): every invoice to a registered buyer, with GSTIN, invoice number, date, taxable value and tax. This is what shows up in your customer's GSTR-2B.</li>
+<li><strong>B2C large</strong> (Table 5): inter-State invoices to unregistered buyers above the B2CL limit, invoice-wise.</li>
+<li><strong>B2C others</strong> (Table 7): all other retail sales, State-wise and rate-wise totals.</li>
+<li><strong>Exports and SEZ supplies</strong> (Table 6), <strong>nil-rated and exempt sales</strong> (Table 8), <strong>credit and debit notes</strong> (Table 9B), <strong>advances</strong> (Table 11).</li>
+<li><strong>HSN summary</strong> (Table 12) and <strong>documents issued</strong> (Table 13): invoice serial ranges and cancelled bills.</li>
+</ul>
+
+<h2>What goes into GSTR-3B</h2>
+<ul>
+<li><strong>Table 3.1</strong>: total taxable sales and output tax, plus inward supplies on reverse charge. Auto-filled from GSTR-1/IFF and locked from the July 2025 period.</li>
+<li><strong>Table 3.2</strong>: inter-State sales to unregistered persons, composition dealers and UIN holders, State-wise. Also auto-filled and locked from July 2025.</li>
+<li><strong>Table 4</strong>: input tax credit available, reversed and net. Auto-filled from GSTR-2B but still editable today; match it with your purchase register.</li>
+<li><strong>Table 5</strong>: exempt, nil and non-GST purchases.</li>
+<li><strong>Table 5.1 and 6</strong>: interest, late fee and the final payment of tax.</li>
+</ul>
+
+<h2>Worked example: a Chennai trader's October 2026 returns</h2>
+<p>A monthly filer registered in Tamil Nadu has these sales and purchases for October 2026:</p>
+<table>
+<thead><tr><th>Item</th><th>Taxable value</th><th>Tax</th><th>Goes in</th></tr></thead>
+<tbody>
+<tr><td>Sales to registered buyers in Tamil Nadu @ 18%</td><td>₹2,00,000</td><td>CGST ₹18,000 + SGST ₹18,000</td><td>GSTR-1 Table 4 (invoice-wise)</td></tr>
+<tr><td>Sale to a registered buyer in Bengaluru @ 18%</td><td>₹1,00,000</td><td>IGST ₹18,000</td><td>GSTR-1 Table 4</td></tr>
+<tr><td>Walk-in retail sales in Chennai @ 5%</td><td>₹50,000</td><td>CGST ₹1,250 + SGST ₹1,250</td><td>GSTR-1 Table 7 (summary)</td></tr>
+<tr><td>Purchases with ITC in GSTR-2B</td><td>—</td><td>IGST ₹10,000, CGST ₹12,000, SGST ₹12,000</td><td>GSTR-3B Table 4 only</td></tr>
+</tbody>
+</table>
+<p><strong>GSTR-1</strong> (due 11 November 2026) shows ₹3,50,000 of sales with ₹56,500 of tax. It has no purchases and no payment.</p>
+<p><strong>GSTR-3B</strong> (due 20 November 2026) picks up the ₹56,500 in Table 3.1 automatically. The trader enters ITC of ₹34,000 in Table 4. Set-off: IGST credit of ₹10,000 goes against IGST of ₹18,000, leaving ₹8,000 IGST payable. CGST ₹19,250 − ₹12,000 = ₹7,250. SGST ₹19,250 − ₹12,000 = ₹7,250. <strong>Cash to pay: ₹22,500</strong> (₹56,500 − ₹34,000).</p>
+
+<h2>Why GSTR-1 now comes first</h2>
+<p>From the July 2025 tax period, GSTN locks the auto-filled liability in GSTR-3B. If an invoice is missing or wrong in GSTR-1, you cannot fix it by typing a different number in GSTR-3B. You must file <strong>GSTR-1A</strong> for that period (once, and before GSTR-3B is filed) or amend it in a later GSTR-1. Also from July 2025, a return cannot be filed once three years have passed from its due date, so old pending returns cannot be left for later.</p>
+
+<h2>Late fee and interest</h2>
+<ul>
+<li>Late fee: ₹50 per day (₹25 CGST + ₹25 SGST), or ₹20 per day for a nil return, for each of GSTR-1 and GSTR-3B.</li>
+<li>Maximum late fee per return: ₹500 for nil returns; otherwise ₹2,000 (turnover up to ₹1.5 crore), ₹5,000 (₹1.5–5 crore) or ₹10,000 (above ₹5 crore).</li>
+<li>Interest: 18% per annum on tax paid late, on the portion paid in cash.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Can I file GSTR-3B before GSTR-1?</h3>
+<p>The portal allows it, but the liability in GSTR-3B is auto-filled from GSTR-1, and filing GSTR-3B closes GSTR-1A for that period. File GSTR-1 first and check the auto-filled figures.</p>
+<h3>My GSTR-1 and GSTR-3B sales don't match. What do I do?</h3>
+<p>Find the invoices behind the gap. Correct them through GSTR-1A for the same month, or through an amendment in the next GSTR-1. Unexplained gaps can lead to a notice.</p>
+<h3>Do I need to file GSTR-1 if I had no sales?</h3>
+<p>Yes. A registered person files a nil GSTR-1 and a nil GSTR-3B. Nil returns can be filed by SMS or on the portal.</p>
+
+<p>Keep GSTR-1 ready from day one: the <a href="gst-billing-excel-template.html">GST Billing Kit 2026 (₹299)</a> records every invoice with GSTIN and tax split and totals your month by type and rate. Matching your purchases too? See the <a href="gstr-2b-reconciliation-excel.html">GSTR-2B Reconciliation template</a>.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.mahagst.gov.in/public/uploads/gstnadvisory/1760596521_352%20Advisory%20regarding%20non-editable%20of%20auto-populated%20liability%20in%20GSTR-3B.pdf">GSTN advisory: Non-editable auto-populated liability in GSTR-3B</a></li>
+<li><a href="https://www.mahagst.gov.in/public/uploads/gstnadvisory/1760596541_353%20Barring%20of%20GST%20Return%20on%20expiry%20of%20three%20years.pdf">GSTN advisory: Barring of GST returns after three years</a></li>
+<li><a href="https://www.taxmann.com/post/blog/gstr-3b-table-3.2-to-be-auto-populated-and-non-editable">Taxmann: GSTR-3B Table 3.2 auto-populated and non-editable</a></li>
+<li><a href="https://cleartax.in/s/hard-locking-in-gstr-3b">ClearTax: Hard-locking in GSTR-3B</a></li>
+<li><a href="https://cleartax.in/s/gst-return-late-fees">ClearTax: GST return late fees and interest</a></li>
+</ul>
+<p class="disclaimer"><em>Verify against official notifications before filing. Not tax advice.</em></p>
+</article>
+
+<div class="cta-box"><b>Save time with a ready-made template</b><p>GST Billing Kit 2026: sample data, Start Here sheet, works in Excel and Google Sheets.</p><a class="btn warm" href="gst-billing-excel-template.html">See the template</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Templates</h4><ul><li><a href="gst-billing-excel-template.html">GST Invoice & Billing</a></li><li><a href="cash-book-ledger-excel.html">Cash Book & Party Ledger</a></li><li><a href="tds-register-excel-2026-27.html">TDS Register</a></li><li><a href="budget-emi-planner-excel.html">Personal Budget & EMI Calculator</a></li><li><a href="ca-inter-study-planner-excel.html">CA Inter Study Planner</a></li><li><a href="stock-register-excel-gst.html">Stock & Inventory Register</a></li><li><a href="gstr-2b-reconciliation-excel.html">GSTR-2B Reconciliation</a></li><li><a href="msme-45-day-payment-tracker-excel.html">MSME 45-Day Payment Tracker</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by S Sumanth, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<dialog id="payDlg" class="pay">
+<button class="x" id="payClose" type="button" aria-label="Close">×</button>
+<p class="eyebrow">Pay by UPI</p>
+<h3 id="payName"></h3>
+<div class="amt" id="payAmt"></div>
+<ol>
+<li><a class="btn" id="payUpi" href="#">Pay with GPay / PhonePe / Paytm</a><span class="note">Or pay to UPI ID <b id="payId"></b> <button class="btn ghost sm" id="payCopy" type="button">Copy UPI ID</button></span></li>
+<li><a class="btn warm" id="payWa" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a><span class="note">Your download link comes on WhatsApp within a few hours (10 am – 10 pm).</span></li>
+</ol>
+</dialog>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "#"; a.addEventListener("click", function(e){ e.preventDefault(); openPay(a.dataset.name, a.dataset.price); }); }
+  });
+  var dlg = document.getElementById("payDlg");
+  function openPay(name, price){
+    var upi = "upi://pay?pa=" + encodeURIComponent(K.upi) + "&pn=" + encodeURIComponent("Kanakku Sheets") + "&am=" + price + ".00&cu=INR&tn=" + encodeURIComponent(name);
+    document.getElementById("payName").textContent = name;
+    document.getElementById("payAmt").textContent = "₹" + Number(price).toLocaleString("en-IN");
+    document.getElementById("payUpi").href = upi;
+    document.getElementById("payId").textContent = K.upi;
+    document.getElementById("payWa").href = wa("Hi, I paid ₹" + price + " by UPI for " + name + ". Payment screenshot attached. My email: ");
+    document.getElementById("payCopy").textContent = "Copy UPI ID";
+    dlg.showModal();
+  }
+  document.getElementById("payCopy").addEventListener("click", function(){
+    var b = this; navigator.clipboard.writeText(K.upi).then(function(){ b.textContent = "Copied"; }, function(){ b.textContent = K.upi; });
+  });
+  document.getElementById("payClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>
