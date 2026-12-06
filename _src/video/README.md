@@ -4,3 +4,8 @@ Spec keys: out, hook_top, hook_lines [2], hook_sub, title1, title2, screenshot (
 Keep text short: hook lines under 13 characters each, step titles under 22, list items under 34.
 Put finished videos in media/<slug>.mp4 so they are served at https://kanakku-sheets.netlify.app/media/<slug>.mp4
 Screenshots: img/p1.jpg (GST invoice) p2 (cash book) p3 (TDS register) p4 (budget) p5 (CA dashboard) p6 (stock summary) p7 (2B reconciliation) p8 (MSME bills). p2, p3, p6, p7, p8 are wide: crop them.
+
+3D version (preferred): python3 _src/video/make_short3d.py <spec.json>   (add "preview" as a 2nd argument for still frames in <out>_parts/)
+Same spec keys. Perspective 3D cards, extruded titles, moving grid floor, particles, rotating product box, composed music with drums and sound effects (different key and tempo per product). About 75 seconds per video. Delete the <out>_parts folder before committing.
+Avoid ₹ in title1/title2/hook lines/product (the serif font has no ₹ glyph); ₹ is fine in price, steps and list.
+Past specs: _src/video/specs/*.json

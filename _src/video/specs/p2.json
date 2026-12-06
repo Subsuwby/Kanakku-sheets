@@ -1,0 +1,43 @@
+{
+ "out": "media/short-cash-book.mp4",
+ "hook_top": "STILL USING A",
+ "hook_lines": [
+  "Paper cash",
+  "book?"
+ ],
+ "hook_sub": "Your balance updates with every entry.",
+ "title1": "Cash book & ledger",
+ "title2": "in Excel, for traders",
+ "screenshot": "img/p2.jpg",
+ "crop": [
+  0,
+  0,
+  640,
+  273
+ ],
+ "chip": "Running balance ✓",
+ "steps": [
+  [
+   "Enter opening balance",
+   "Cash and bank, once"
+  ],
+  [
+   "Add every receipt",
+   "And every payment"
+  ],
+  [
+   "See who owes whom",
+   "Party ledger, instantly"
+  ]
+ ],
+ "list_title1": "Plus, month-end",
+ "list_title2": "made easy",
+ "list": [
+  "Separate cash and bank books",
+  "Party-wise ledger",
+  "Monthly money in and out",
+  "Excel, Google Sheets, phone app"
+ ],
+ "product": "Trader Cash Book & Ledger",
+ "price": "₹249"
+}

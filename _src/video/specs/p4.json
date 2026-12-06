@@ -1,0 +1,37 @@
+{
+ "out": "media/short-budget-emi.mp4",
+ "hook_top": "EVERY MONTH,",
+ "hook_lines": [
+  "Salary gone",
+  "by the 20th?"
+ ],
+ "hook_sub": "See exactly where every rupee goes.",
+ "title1": "Budget & EMI planner",
+ "title2": "for salaried people",
+ "screenshot": "img/p4.jpg",
+ "chip": "Over budget in red ✓",
+ "steps": [
+  [
+   "Set your budget",
+   "Rent, EMI, groceries"
+  ],
+  [
+   "Log what you spend",
+   "Ten seconds a spend"
+  ],
+  [
+   "See what's left",
+   "Month by month"
+  ]
+ ],
+ "list_title1": "Plus, plan loans",
+ "list_title2": "and goals",
+ "list": [
+  "EMI and total interest",
+  "Full repayment schedule",
+  "Savings goal tracker",
+  "Excel, Google Sheets, phone app"
+ ],
+ "product": "Personal Budget & EMI Planner",
+ "price": "₹149"
+}

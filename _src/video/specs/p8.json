@@ -1,0 +1,43 @@
+{
+ "out": "media/short-msme-45-day.mp4",
+ "hook_top": "BUY FROM MSMEs?",
+ "hook_lines": [
+  "45 days",
+  "is the limit"
+ ],
+ "hook_sub": "Know which supplier bills are due before 31 March.",
+ "title1": "MSME payment tracker",
+ "title2": "15 and 45-day limits",
+ "screenshot": "img/p8.jpg",
+ "crop": [
+  0,
+  0,
+  640,
+  224
+ ],
+ "chip": "Overdue in red ✓",
+ "steps": [
+  [
+   "Add MSME suppliers",
+   "Udyam no. and category"
+  ],
+  [
+   "Add each bill",
+   "With the acceptance date"
+  ],
+  [
+   "See every due date",
+   "Overdue bills in red"
+  ]
+ ],
+ "list_title1": "Plus, see the",
+ "list_title2": "year-end risk",
+ "list": [
+  "Amount at risk at year end",
+  "Bills due this week",
+  "Micro, small and medium",
+  "Verify before finalising"
+ ],
+ "product": "MSME 45-Day Payment Tracker",
+ "price": "₹199"
+}

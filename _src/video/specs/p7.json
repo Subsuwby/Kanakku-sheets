@@ -1,0 +1,43 @@
+{
+ "out": "media/short-gstr2b-reconciliation.mp4",
+ "hook_top": "ITC STUCK?",
+ "hook_lines": [
+  "Invoices",
+  "missing in 2B?"
+ ],
+ "hook_sub": "Find every mismatch before you file GSTR-3B.",
+ "title1": "GSTR-2B vs books",
+ "title2": "matched in Excel",
+ "screenshot": "img/p7.jpg",
+ "crop": [
+  0,
+  0,
+  620,
+  176
+ ],
+ "chip": "ITC at risk shown ✓",
+ "steps": [
+  [
+   "Paste your purchases",
+   "From your books"
+  ],
+  [
+   "Paste GSTR-2B",
+   "From the GST portal"
+  ],
+  [
+   "See every mismatch",
+   "Matched, missing, extra"
+  ]
+ ],
+ "list_title1": "Plus, know whom",
+ "list_title2": "to follow up",
+ "list": [
+  "ITC at risk, in rupees",
+  "Supplier-wise follow-up list",
+  "Ignores spaces and capitals",
+  "Ready before GSTR-3B"
+ ],
+ "product": "GSTR-2B Reconciliation",
+ "price": "₹299"
+}

@@ -1,0 +1,38 @@
+{
+ "out": "media/short-business-bundle.mp4",
+ "hook_top": "SMALL BUSINESS?",
+ "hook_lines": [
+  "4 templates,",
+  "one price"
+ ],
+ "hook_sub": "Billing, cash book, TDS and budget, all sorted.",
+ "title1": "Business Finance",
+ "title2": "Bundle: 4 in 1",
+ "screenshot": "img/p1.jpg",
+ "chip": "4 files, one zip ✓",
+ "steps_title": "What you get",
+ "steps": [
+  [
+   "GST Billing Kit",
+   "Invoices and GSTR-1"
+  ],
+  [
+   "Cash Book & Ledger",
+   "Every rupee tracked"
+  ],
+  [
+   "TDS Register + Budget",
+   "Due dates and EMIs"
+  ]
+ ],
+ "list_title1": "One price,",
+ "list_title2": "four templates",
+ "list": [
+  "Worth ₹896, now ₹599",
+  "Sample data in every file",
+  "Start Here sheet in each",
+  "Excel, Google Sheets, phone app"
+ ],
+ "product": "Business Finance Bundle",
+ "price": "₹599"
+}

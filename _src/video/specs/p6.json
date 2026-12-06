@@ -1,0 +1,5 @@
+{"out": "media/short-stock-register.mp4", "hook_top": "STILL TALLYING", "hook_lines": ["Stock on", "paper?"], "hook_sub": "Know your closing stock in seconds, item by item.",
+ "title1": "Stock register", "title2": "with GST, in Excel", "screenshot": "img/p6.jpg", "crop": [0, 0, 560, 244], "chip": "Reorder alerts ✓", "highlights": [[456, 50, 528, 178]],
+ "steps_title": "3 steps. That's it.", "steps": [["Add your items", "HSN, GST %, opening stock"], ["Log stock in and out", "Pick the item code"], ["See closing stock", "Reorder alerts in red"]],
+ "list_title1": "Plus, always", "list_title2": "up to date", "list": ["Closing stock per item", "Stock value at cost", "Up to 500 items", "Excel, Google Sheets, phone app"],
+ "product": "Stock & Inventory Register", "price": "₹249"}

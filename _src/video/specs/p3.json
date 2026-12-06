@@ -1,0 +1,43 @@
+{
+ "out": "media/short-tds-register.mp4",
+ "hook_top": "STILL TRACKING",
+ "hook_lines": [
+  "TDS in a",
+  "notebook?"
+ ],
+ "hook_sub": "Rate, due date and late interest, worked out for you.",
+ "title1": "TDS register",
+ "title2": "for FY 2026-27",
+ "screenshot": "img/p3.jpg",
+ "crop": [
+  0,
+  0,
+  640,
+  173
+ ],
+ "chip": "Due dates tracked ✓",
+ "steps": [
+  [
+   "Add the deductee",
+   "Name, PAN and type"
+  ],
+  [
+   "Pick nature, add amount",
+   "The rate fills in"
+  ],
+  [
+   "TDS and due date ready",
+   "Late interest shown"
+  ]
+ ],
+ "list_title1": "Plus, ready for",
+ "list_title2": "every quarter",
+ "list": [
+  "Quarter-wise totals",
+  "Statement due dates",
+  "20% rate if PAN is missing",
+  "Old section shown for mapping"
+ ],
+ "product": "TDS Register FY 2026-27",
+ "price": "₹199"
+}

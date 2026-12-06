@@ -1,0 +1,43 @@
+{
+ "out": "media/short-ca-inter-planner.mp4",
+ "hook_top": "CA INTER STUDENTS",
+ "hook_lines": [
+  "Behind on",
+  "your plan?"
+ ],
+ "hook_sub": "Know if your daily hours are enough for the exam.",
+ "title1": "CA Inter planner",
+ "title2": "all 6 papers",
+ "screenshot": "img/p5.jpg",
+ "crop": [
+  0,
+  0,
+  962,
+  419
+ ],
+ "chip": "On-track verdict ✓",
+ "steps": [
+  [
+   "Set your exam date",
+   "And your daily hours"
+  ],
+  [
+   "Tick chapters",
+   "And three revisions"
+  ],
+  [
+   "Check the dashboard",
+   "Hours needed per day"
+  ]
+ ],
+ "list_title1": "Plus, track",
+ "list_title2": "every mock test",
+ "list": [
+  "Progress per paper",
+  "Hours left per paper",
+  "Mock test scores",
+  "Weak areas noted"
+ ],
+ "product": "CA Inter Study Planner",
+ "price": "₹99"
+}
