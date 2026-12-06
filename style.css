@@ -57,4 +57,4 @@ footer .cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(
 footer h4{font-family:var(--display);color:#fff;margin:0 0 8px;font-size:1rem}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:4px}
 footer .legal{margin-top:22px;border-top:1px solid #2c4449;padding-top:14px;color:#93A8AB}
-.wa{position:fixed;right:16px;bottom:16px;background:#1f8a4c;color:#fff;border-radius:99px;padding:12px 16px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:.9rem;z-index:9}
+.wa{position:fixed;left:16px;bottom:16px;background:#1f8a4c;color:#fff;border-radius:99px;padding:12px 16px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:.9rem;z-index:9}
