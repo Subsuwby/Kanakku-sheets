@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms and Conditions — Kanakku Sheets</title>
+<meta name="description" content="Terms and conditions for buying Kanakku Sheets templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="index.html#pricing">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap"><article class="doc">
+<h1>Terms and Conditions</h1>
+<p class="upd">Last updated: 6 December 2026</p>
+<p>These terms apply to your use of this website and to any purchase from Kanakku Sheets, owned and operated by Sumanth S, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India ("we", "us"). By using this website or buying a template, you agree to these terms.</p>
+<h2>1. Products</h2>
+<p>We sell digital Excel templates (.xlsx files). Product descriptions and screenshots show what each file contains. Templates are tools for record-keeping. They are not tax, legal or accounting advice, and you're responsible for checking all figures before filing any return or making a decision.</p>
+<h2>2. Prices and payment</h2>
+<p>Prices are in Indian Rupees and include applicable taxes. Payments are processed by Razorpay. We don't see or store your card, UPI or bank details. We may change prices at any time, but the price shown when you pay is the price you're charged.</p>
+<h2>3. Licence</h2>
+<p>Each purchase gives you a personal, non-transferable licence to use the template for your own work or your own business, on any number of your devices. You may not resell, share, upload or redistribute the file or modified copies of it, in whole or in part. Firms that want to use a template across several clients or staff should contact us for a firm licence.</p>
+<h2>4. Delivery</h2>
+<p>Delivery is digital, as described in our <a href="shipping.html">Shipping and Delivery Policy</a>.</p>
+<h2>5. Refunds</h2>
+<p>Refunds are governed by our <a href="refund.html">Cancellation and Refund Policy</a>.</p>
+<h2>6. Accuracy</h2>
+<p>We build and test each template carefully and update rates and section references when the law changes. We don't guarantee that a template is free of errors or suits every situation. Tax rates, due dates and rules change, so verify them with official sources.</p>
+<h2>7. Limitation of liability</h2>
+<p>To the extent allowed by law, our total liability for any claim relating to a purchase is limited to the amount you paid for that template. We're not liable for indirect losses, penalties, interest or lost profits arising from use of a template.</p>
+<h2>8. Intellectual property</h2>
+<p>The templates, their design, formulas and this website's content belong to Kanakku Sheets.</p>
+<h2>9. Governing law</h2>
+<p>These terms are governed by the laws of India. Courts in Chennai, Tamil Nadu have exclusive jurisdiction.</p>
+<h2>10. Contact</h2>
+<p>Questions about these terms: <a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a> or +91 98409 33403.</p>
+</article></main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Shop</h4><ul><li><a href="index.html#templates">All templates</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by Sumanth S, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = wa("Hi, I want to buy " + a.dataset.name + " (₹" + a.dataset.price + "). Please share the payment details."); a.target = "_blank"; a.rel = "noopener"; }
+  });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>

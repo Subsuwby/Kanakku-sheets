@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cancellation and Refund Policy — Kanakku Sheets</title>
+<meta name="description" content="Cancellation and refund policy for Kanakku Sheets digital templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="index.html#pricing">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap"><article class="doc">
+<h1>Cancellation and Refund Policy</h1>
+<p class="upd">Last updated: 6 December 2026</p>
+<p>Our templates are digital files delivered instantly, so they can't be returned. We still want you to be happy with what you bought.</p>
+<h2>Cancellation</h2>
+<p>Because delivery is instant, an order can't be cancelled once payment is complete. If you paid by mistake and haven't opened the download link, contact us within 24 hours and we'll cancel and refund it in full.</p>
+<h2>Refunds</h2>
+<p>You're eligible for a full refund if, within <b>7 days of purchase</b>:</p>
+<ul>
+<li>the file doesn't open or the formulas don't work, and we can't fix it within 3 working days of your report; or</li>
+<li>you were charged twice for the same order; or</li>
+<li>you paid but didn't receive the download link and we can't deliver it within 24 hours.</li>
+</ul>
+<p>We don't offer refunds if you change your mind after downloading, or if the template works as described but doesn't suit your needs. Read the product description and try the free GST Invoice Lite first if you're unsure.</p>
+<h2>How to request a refund</h2>
+<p>Send your Razorpay payment ID and a short description of the problem to <a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a> or WhatsApp +91 98409 33403.</p>
+<h2>Refund timeline</h2>
+<p>Approved refunds are issued within 2 working days to the original payment method. The money usually reaches your account within <b>5 to 7 working days</b> after that, depending on your bank.</p>
+</article></main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Shop</h4><ul><li><a href="index.html#templates">All templates</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by Sumanth S, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = wa("Hi, I want to buy " + a.dataset.name + " (₹" + a.dataset.price + "). Please share the payment details."); a.target = "_blank"; a.rel = "noopener"; }
+  });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact us — Kanakku Sheets</title>
+<meta name="description" content="Contact Kanakku Sheets by WhatsApp, phone or email.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="index.html#pricing">Pricing</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap"><article class="doc">
+<h1>Contact us</h1>
+<p>We reply within 24 hours, Monday to Saturday, 10 am to 7 pm IST. For the quickest help with a purchase, message us on WhatsApp with your Razorpay payment ID.</p>
+<div class="contact-box">
+<div><b>WhatsApp and phone</b><a href="tel:+919840933403">+91 98409 33403</a></div>
+<div><b>Email</b><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></div>
+<div><b>Address</b>No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India</div>
+<div><b>Business</b>Kanakku Sheets, owned and operated by Sumanth S</div>
+</div>
+<h2>Grievance officer</h2>
+<p>Sumanth S<br>Email: <a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a> · Phone: +91 98409 33403<br>We acknowledge complaints within 48 hours and resolve them within 30 days.</p>
+</article></main>
+
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Shop</h4><ul><li><a href="index.html#templates">All templates</a></li><li><a href="index.html#pricing">Pricing</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by Sumanth S, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = wa("Hi, I want to buy " + a.dataset.name + " (₹" + a.dataset.price + "). Please share the payment details."); a.target = "_blank"; a.rel = "noopener"; }
+  });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>
