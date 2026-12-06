@@ -165,3 +165,6 @@ footer{border-top:3px solid #B08A3E}
 .g-item h3{color:var(--purple-d);font-size:1.12rem;margin:0 0 8px}
 .g-item p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
 .g-item span{color:var(--teal-d);font-weight:600;font-size:.9rem}
+.vid-block{text-align:center}
+.vid-block h2{text-align:left}
+video.short{width:min(100%,340px);aspect-ratio:9/16;border-radius:18px;border:2px solid #D9B565;box-shadow:var(--shadow);background:#0A3326}

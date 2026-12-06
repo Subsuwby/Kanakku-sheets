@@ -1,5 +1,7 @@
 import json
 
+VIDEO = {"P1": "gst-invoice", "P2": "cash-book", "P3": "tds-register", "P4": "budget-emi", "P5": "ca-inter-planner", "P6": "stock-register", "P7": "gstr2b-reconciliation", "P8": "msme-45-day"}
+
 DETAIL = {
     "P1": ("gst-billing-excel-template.html", "GST Invoice & Billing Excel Template 2026",
            "Make GST tax invoices in Excel with automatic CGST, SGST and IGST, a sales register and a GSTR-1 summary. Ready for FY 2026-27.",
@@ -89,6 +91,11 @@ def detail_pages(PRODUCTS, inr, buy, free_note=True):
 <p class="note">Pay by UPI. Download link on WhatsApp after payment. Opens in Excel, Google Sheets or the free Excel phone app.</p>
 </div>
 <figure class="shot"><a href="img/p{n}.jpg"><img src="img/p{n}.jpg" alt="Screenshot of the {name} Excel template with sample data" loading="eager" width="1000"></a><figcaption>Real screenshot with sample data · tap to zoom</figcaption></figure>
+</section>
+
+<section class="block vid-block">
+<h2>See it in 30 seconds</h2>
+<video class="short" controls playsinline preload="none" poster="img/posters/p{n}.jpg" src="media/short-{VIDEO[pid]}.mp4"></video>
 </section>
 
 <section class="block">
