@@ -12,5 +12,5 @@ window.KS = {
     P8: "",
     B1: ""
   },
-  free: ""
+  free: "https://drive.google.com/drive/folders/1c4EqYPKp3wuH006sBbZe4CDDIMqhIsqi"
 };
