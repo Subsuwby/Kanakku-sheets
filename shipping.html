@@ -39,6 +39,16 @@
 <p class="legal">© 2026 Kanakku Sheets, owned and operated by S Sumanth, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
 </div></footer>
 <a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<dialog id="payDlg" class="pay">
+<button class="x" id="payClose" type="button" aria-label="Close">×</button>
+<p class="eyebrow">Pay by UPI</p>
+<h3 id="payName"></h3>
+<div class="amt" id="payAmt"></div>
+<ol>
+<li><a class="btn" id="payUpi" href="#">Pay with GPay / PhonePe / Paytm</a><span class="note">Or pay to UPI ID <b id="payId"></b> <button class="btn ghost sm" id="payCopy" type="button">Copy UPI ID</button></span></li>
+<li><a class="btn warm" id="payWa" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a><span class="note">Your download link comes on WhatsApp within a few hours (10 am – 10 pm).</span></li>
+</ol>
+</dialog>
 <script src="links.js"></script>
 <script>
 (function(){
@@ -47,8 +57,24 @@
   document.querySelectorAll("[data-buy]").forEach(function(a){
     var id = a.dataset.buy, link = (K.pay || {})[id];
     if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
-    else { a.href = wa("Hi, I want to buy " + a.dataset.name + " (₹" + a.dataset.price + "). Please share the payment details."); a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "#"; a.addEventListener("click", function(e){ e.preventDefault(); openPay(a.dataset.name, a.dataset.price); }); }
   });
+  var dlg = document.getElementById("payDlg");
+  function openPay(name, price){
+    var upi = "upi://pay?pa=" + encodeURIComponent(K.upi) + "&pn=" + encodeURIComponent("Kanakku Sheets") + "&am=" + price + ".00&cu=INR&tn=" + encodeURIComponent(name);
+    document.getElementById("payName").textContent = name;
+    document.getElementById("payAmt").textContent = "₹" + Number(price).toLocaleString("en-IN");
+    document.getElementById("payUpi").href = upi;
+    document.getElementById("payId").textContent = K.upi;
+    document.getElementById("payWa").href = wa("Hi, I paid ₹" + price + " by UPI for " + name + ". Payment screenshot attached. My email: ");
+    document.getElementById("payCopy").textContent = "Copy UPI ID";
+    dlg.showModal();
+  }
+  document.getElementById("payCopy").addEventListener("click", function(){
+    var b = this; navigator.clipboard.writeText(K.upi).then(function(){ b.textContent = "Copied"; }, function(){ b.textContent = K.upi; });
+  });
+  document.getElementById("payClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
   document.querySelectorAll("[data-free]").forEach(function(a){
     a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
     a.target = "_blank"; a.rel = "noopener";

@@ -1,6 +1,7 @@
 window.KS = {
   whatsapp: "919840933403",
   email: "s98670933@gmail.com",
+  upi: "9840933403-2@axl",
   pay: {
     P1: "",
     P2: "",
