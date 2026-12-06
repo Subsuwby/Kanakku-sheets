@@ -1,0 +1,2 @@
+Site source. Run `python3 _src/build.py` from the repo root to regenerate every page into the repo root.
+Guides: add one JSON file per article in `_src/articles/<slug>.json` with keys slug, title, metaDescription, product (P1-P8, B1 or FREE), html (article HTML fragment starting with <h1>), status "ready", createdAt (epoch ms). Then run the build, commit and push. Netlify deploys main automatically.
