@@ -13,5 +13,5 @@ window.KS = {
     P8: "",
     B1: ""
   },
-  free: "https://drive.google.com/drive/folders/1c4EqYPKp3wuH006sBbZe4CDDIMqhIsqi"
+  free: "https://drive.google.com/uc?export=download&id=1p4YsjelWnkY7o5h03NvghVHcssXsWA_U"
 };
