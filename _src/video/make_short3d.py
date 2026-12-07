@@ -294,7 +294,9 @@ PL = wrap(SPEC["product"], serif(92), W - 200)[:2]
 T5 = [text3d(s, serif(92), IVORY, depth=10) for s in PL]
 PRICE = text3d(SPEC["price"], ImageFont.truetype(DJB, 150), GOLD, depth=16, side=(110, 80, 30))
 SUB = flat("one-time · pay by UPI · file on WhatsApp", sans(40, False), MUTED)
-URLB = layer(lambda d: (d.rounded_rectangle((0, 0, W - 160, 136), 68, fill=GOLD), d.text(((W - 160) / 2, 68), "kanakku-sheets.netlify.app", font=sans(56), fill=BG, anchor="mm")), (W - 159, 137))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from site_cfg import DOMAIN as URL_TEXT
+URLB = layer(lambda d: (d.rounded_rectangle((0, 0, W - 160, 136), 68, fill=GOLD), d.text(((W - 160) / 2, 68), URL_TEXT, font=sans(50 if len(URL_TEXT) > 28 else 56), fill=BG, anchor="mm")), (W - 159, 137))
 FREE = flat("Free GST invoice template on the site", sans(40, False), IVORY)
 LINK = flat("Link in description", sans(40, False), MUTED)
 def scene5(t, tg):

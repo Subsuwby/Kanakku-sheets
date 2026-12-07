@@ -1,3 +1,4 @@
+from site_cfg import BASE
 import json
 
 VIDEO = {"P1": "gst-invoice", "P2": "cash-book", "P3": "tds-register", "P4": "budget-emi", "P5": "ca-inter-planner", "P6": "stock-register", "P7": "gstr2b-reconciliation", "P8": "msme-45-day"}
@@ -76,9 +77,9 @@ def detail_pages(PRODUCTS, inr, buy, free_note=True, price_html=None, offer=None
         n = int(pid[1])
         sheets_html = "".join(f"<li><b>{s}:</b> {d}</li>" for s, d in sheets)
         ld = {"@context": "https://schema.org", "@type": "Product", "name": h1, "description": desc,
-              "image": f"https://kanakku-sheets.netlify.app/img/p{n}.jpg", "brand": {"@type": "Brand", "name": "Kanakku Sheets"},
+              "image": f"{BASE}/img/p{n}.jpg", "brand": {"@type": "Brand", "name": "Kanakku Sheets"},
               "offers": {"@type": "Offer", "price": str(offer["sale"][pid] if offer else price), "priceCurrency": "INR", "availability": "https://schema.org/InStock",
-                         "url": f"https://kanakku-sheets.netlify.app/{slug}", **({"priceValidUntil": offer["ends"]} if offer else {})}}
+                         "url": f"{BASE}/{slug}", **({"priceValidUntil": offer["ends"]} if offer else {})}}
         body = f"""
 <main class="wrap">
 <nav class="crumbs"><a href="index.html">Home</a> › <a href="index.html#templates">Templates</a> › {name}</nav>

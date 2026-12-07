@@ -1,4 +1,5 @@
 import os
+from site_cfg import BASE
 from detail import DETAIL, detail_pages
 
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,11 +65,11 @@ def page(title, desc, body, fn=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="https://kanakku-sheets.netlify.app/{fn}">
+<link rel="canonical" href="{BASE}/{fn}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kanakku-sheets.netlify.app/{fn}">
+<meta property="og:url" content="{BASE}/{fn}">
 <meta name="theme-color" content="#0F4A37">
 <meta name="google-site-verification" content="VyTBWdYrG0YWo4KMHCA8qRo0Wnt52155ubO1iBd_K5U" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -415,6 +416,6 @@ for fn, (t, d, b) in pages.items():
         f.write(page(t, d, b, "" if fn == "index.html" else fn))
 print("ok", len(pages))
 
-urls = "".join(f"<url><loc>https://kanakku-sheets.netlify.app/{'' if fn == 'index.html' else fn}</loc><lastmod>2026-12-07</lastmod></url>" for fn in pages)
+urls = "".join(f"<url><loc>{BASE}/{'' if fn == 'index.html' else fn}</loc><lastmod>2026-12-07</lastmod></url>" for fn in pages)
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
-open(os.path.join(OUT, "robots.txt"), "w").write("User-agent: *\nAllow: /\nSitemap: https://kanakku-sheets.netlify.app/sitemap.xml\n")
+open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
