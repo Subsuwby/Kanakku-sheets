@@ -69,7 +69,7 @@ DETAIL = {
 }
 
 
-def detail_pages(PRODUCTS, inr, buy, free_note=True):
+def detail_pages(PRODUCTS, inr, buy, free_note=True, price_html=None, offer=None):
     out = {}
     for pid, name, who, price, feats in PRODUCTS:
         slug, h1, desc, intro, sheets, audience = DETAIL[pid]
@@ -77,8 +77,8 @@ def detail_pages(PRODUCTS, inr, buy, free_note=True):
         sheets_html = "".join(f"<li><b>{s}:</b> {d}</li>" for s, d in sheets)
         ld = {"@context": "https://schema.org", "@type": "Product", "name": h1, "description": desc,
               "image": f"https://kanakku-sheets.netlify.app/img/p{n}.jpg", "brand": {"@type": "Brand", "name": "Kanakku Sheets"},
-              "offers": {"@type": "Offer", "price": str(price), "priceCurrency": "INR", "availability": "https://schema.org/InStock",
-                         "url": f"https://kanakku-sheets.netlify.app/{slug}"}}
+              "offers": {"@type": "Offer", "price": str(offer["sale"][pid] if offer else price), "priceCurrency": "INR", "availability": "https://schema.org/InStock",
+                         "url": f"https://kanakku-sheets.netlify.app/{slug}", **({"priceValidUntil": offer["ends"]} if offer else {})}}
         body = f"""
 <main class="wrap">
 <nav class="crumbs"><a href="index.html">Home</a> › <a href="index.html#templates">Templates</a> › {name}</nav>
@@ -87,7 +87,7 @@ def detail_pages(PRODUCTS, inr, buy, free_note=True):
 <span class="for">{who}</span>
 <h1>{h1}</h1>
 <p class="lead">{intro}</p>
-<div class="pd-buy"><div class="price">{inr(price)} <small>one-time · incl. taxes</small></div>{buy(pid, name, price, cls="btn warm big")}</div>
+<div class="pd-buy">{price_html(pid, price) if price_html else f'<div class="price">{inr(price)} <small>one-time · incl. taxes</small></div>'}{buy(pid, name, price, cls="btn warm big")}</div>
 <p class="note">Pay by UPI. Download link on WhatsApp after payment. Opens in Excel, Google Sheets or the free Excel phone app.</p>
 </div>
 <figure class="shot"><a href="img/p{n}.jpg"><img src="img/p{n}.jpg" alt="Screenshot of the {name} Excel template with sample data" loading="eager" width="1000"></a><figcaption>Real screenshot with sample data · tap to zoom</figcaption></figure>
@@ -116,7 +116,7 @@ def detail_pages(PRODUCTS, inr, buy, free_note=True):
 <details><summary>Can I try something first?</summary><p>Yes. <a href="index.html#free">Download the free GST Invoice Lite</a> to see how our files work.</p></details>
 </section>
 
-<section class="block"><div class="free"><div><h2>Need more than one?</h2><p>Get GST Billing Kit, Cash Book, TDS Register and Budget Planner together for ₹599.</p></div>{buy("B1", "Business Finance Bundle", 599, label="Get the bundle")}</div></section>
+<section class="block"><div class="free"><div><h2>Need more than one?</h2><p>Get GST Billing Kit, Cash Book, TDS Register and Budget Planner together in one bundle at a lower price.</p></div>{buy("B1", "Business Finance Bundle", 599, label="Get the bundle")}</div></section>
 </main>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 """

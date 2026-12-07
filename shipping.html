@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<div class="offer-bar" id="offerBar"><b>Launch offer</b> 20% off all templates till 31 Dec<span id="offerEarly"> · Extra ₹100 off for the first 25 buyers (templates ₹199+): <b id="offerLeft">25</b> left</span></div><header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
 
 <main class="wrap"><article class="doc">
 <h1>Shipping and Delivery Policy</h1>
@@ -61,6 +61,22 @@
 (function(){
   var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
   document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  var O = K.offer || {}, live = O.ends && Date.now() <= new Date(O.ends).getTime(), left = live ? Math.max(0, O.left || 0) : 0;
+  var rs = function(n){ return "₹" + Number(n).toLocaleString("en-IN"); }, bar = document.getElementById("offerBar");
+  if (bar) { if (!live) bar.remove(); else if (!left) document.getElementById("offerEarly").remove(); else document.getElementById("offerLeft").textContent = left; }
+  var pick = function(d){ return !live ? d.base : (left && d.early ? d.early : d.sale); };
+  document.querySelectorAll("[data-pp]").forEach(function(el){
+    var d = el.dataset, p = pick(d);
+    var tag = !live ? "" : (left && d.early ? "First " + left + " buyers · then " + rs(d.sale) + " till 31 Dec" : "Launch offer: 20% off till 31 Dec");
+    el.innerHTML = rs(p) + (live ? ' <s class="was">' + rs(d.base) + '</s> <span class="otag">' + tag + '</span>' : "") + " <small>" + d.small + "</small>";
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    if (!a.dataset.base) return; var p = pick(a.dataset);
+    a.dataset.price = p; a.textContent = a.dataset.label + " · " + rs(p);
+  });
+  document.querySelectorAll("[data-tp]").forEach(function(td){
+    if (!live) td.innerHTML = rs(td.dataset.base);
+  });
   document.querySelectorAll("[data-buy]").forEach(function(a){
     var id = a.dataset.buy, link = (K.pay || {})[id];
     if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }

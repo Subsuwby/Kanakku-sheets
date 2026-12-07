@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<div class="offer-bar" id="offerBar"><b>Launch offer</b> 20% off all templates till 31 Dec<span id="offerEarly"> · Extra ₹100 off for the first 25 buyers (templates ₹199+): <b id="offerLeft">25</b> left</span></div><header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
 
 <main class="wrap">
 <nav class="crumbs"><a href="index.html">Home</a> › <a href="index.html#templates">Templates</a> › MSME 45-Day Payment Tracker</nav>
@@ -27,7 +27,7 @@
 <span class="for">Businesses buying from MSME suppliers</span>
 <h1>MSME 45-Day Payment Tracker Excel</h1>
 <p class="lead">Record bills from MSME suppliers and see each due date, overdue bills and the amount that could affect your year-end deduction if it stays unpaid.</p>
-<div class="pd-buy"><div class="price">₹199 <small>one-time · incl. taxes</small></div><a class="btn warm big" href="contact.html" data-buy="P8" data-name="MSME 45-Day Payment Tracker" data-price="199">Buy now · ₹199</a></div>
+<div class="pd-buy"><div class="price" data-pp="P8" data-base="199" data-sale="159" data-early="" data-small="one-time · incl. taxes">₹159 <s class="was">₹199</s> <span class="otag">Launch offer: 20% off till 31 Dec</span><small>one-time · incl. taxes</small></div><a class="btn warm big" href="contact.html" data-buy="P8" data-name="MSME 45-Day Payment Tracker" data-price="159" data-label="Buy now" data-base="199" data-sale="159" data-early="">Buy now · ₹159</a></div>
 <p class="note">Pay by UPI. Download link on WhatsApp after payment. Opens in Excel, Google Sheets or the free Excel phone app.</p>
 </div>
 <figure class="shot"><a href="img/p8.jpg"><img src="img/p8.jpg" alt="Screenshot of the MSME 45-Day Payment Tracker Excel template with sample data" loading="eager" width="1000"></a><figcaption>Real screenshot with sample data · tap to zoom</figcaption></figure>
@@ -56,9 +56,9 @@
 <details><summary>Can I try something first?</summary><p>Yes. <a href="index.html#free">Download the free GST Invoice Lite</a> to see how our files work.</p></details>
 </section>
 
-<section class="block"><div class="free"><div><h2>Need more than one?</h2><p>Get GST Billing Kit, Cash Book, TDS Register and Budget Planner together for ₹599.</p></div><a class="btn" href="contact.html" data-buy="B1" data-name="Business Finance Bundle" data-price="599">Get the bundle · ₹599</a></div></section>
+<section class="block"><div class="free"><div><h2>Need more than one?</h2><p>Get GST Billing Kit, Cash Book, TDS Register and Budget Planner together in one bundle at a lower price.</p></div><a class="btn" href="contact.html" data-buy="B1" data-name="Business Finance Bundle" data-price="379" data-label="Get the bundle" data-base="599" data-sale="479" data-early="379">Get the bundle · ₹379</a></div></section>
 </main>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "MSME 45-Day Payment Tracker Excel", "description": "Track payments to micro and small suppliers against the 15/45-day limit, see overdue bills and the year-end amount at risk.", "image": "https://kanakku-sheets.netlify.app/img/p8.jpg", "brand": {"@type": "Brand", "name": "Kanakku Sheets"}, "offers": {"@type": "Offer", "price": "199", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://kanakku-sheets.netlify.app/msme-45-day-payment-tracker-excel.html"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "MSME 45-Day Payment Tracker Excel", "description": "Track payments to micro and small suppliers against the 15/45-day limit, see overdue bills and the year-end amount at risk.", "image": "https://kanakku-sheets.netlify.app/img/p8.jpg", "brand": {"@type": "Brand", "name": "Kanakku Sheets"}, "offers": {"@type": "Offer", "price": "159", "priceCurrency": "INR", "availability": "https://schema.org/InStock", "url": "https://kanakku-sheets.netlify.app/msme-45-day-payment-tracker-excel.html", "priceValidUntil": "2026-12-31"}}</script>
 
 <footer><div class="wrap">
 <div class="cols">
@@ -85,6 +85,22 @@
 (function(){
   var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
   document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  var O = K.offer || {}, live = O.ends && Date.now() <= new Date(O.ends).getTime(), left = live ? Math.max(0, O.left || 0) : 0;
+  var rs = function(n){ return "₹" + Number(n).toLocaleString("en-IN"); }, bar = document.getElementById("offerBar");
+  if (bar) { if (!live) bar.remove(); else if (!left) document.getElementById("offerEarly").remove(); else document.getElementById("offerLeft").textContent = left; }
+  var pick = function(d){ return !live ? d.base : (left && d.early ? d.early : d.sale); };
+  document.querySelectorAll("[data-pp]").forEach(function(el){
+    var d = el.dataset, p = pick(d);
+    var tag = !live ? "" : (left && d.early ? "First " + left + " buyers · then " + rs(d.sale) + " till 31 Dec" : "Launch offer: 20% off till 31 Dec");
+    el.innerHTML = rs(p) + (live ? ' <s class="was">' + rs(d.base) + '</s> <span class="otag">' + tag + '</span>' : "") + " <small>" + d.small + "</small>";
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    if (!a.dataset.base) return; var p = pick(a.dataset);
+    a.dataset.price = p; a.textContent = a.dataset.label + " · " + rs(p);
+  });
+  document.querySelectorAll("[data-tp]").forEach(function(td){
+    if (!live) td.innerHTML = rs(td.dataset.base);
+  });
   document.querySelectorAll("[data-buy]").forEach(function(a){
     var id = a.dataset.buy, link = (K.pay || {})[id];
     if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }

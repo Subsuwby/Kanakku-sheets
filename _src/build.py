@@ -22,8 +22,35 @@ PRODUCTS = [
 BUNDLE = ("B1", "Business Finance Bundle", "GST Billing Kit + Cash Book & Ledger + TDS Register + Budget & EMI Planner", 599, 896)
 
 
+OFFER = {
+    "ends": "2026-12-31", "ends_label": "31 Dec", "first": 25,
+    "sale": {"P1": 239, "P2": 199, "P3": 159, "P4": 119, "P5": 79, "P6": 199, "P7": 239, "P8": 159, "B1": 479},
+    "early": {"P1": 139, "P2": 99, "P6": 99, "P7": 139, "B1": 379},
+}
+
+
 def inr(n):
     return f"₹{n:,}"
+
+
+def now_price(pid, base):
+    if not OFFER:
+        return base
+    return OFFER["early"].get(pid, OFFER["sale"].get(pid, base))
+
+
+def price_html(pid, base, small="one-time · incl. taxes"):
+    if not OFFER or pid not in OFFER["sale"]:
+        return f'<div class="price">{inr(base)} <small>{small}</small></div>'
+    sale, early = OFFER["sale"][pid], OFFER["early"].get(pid)
+    tag = f'First {OFFER["first"]} buyers · then {inr(sale)} till {OFFER["ends_label"]}' if early else f'Launch offer: 20% off till {OFFER["ends_label"]}'
+    return (f'<div class="price" data-pp="{pid}" data-base="{base}" data-sale="{sale}" data-early="{early or ""}" data-small="{small}">'
+            f'{inr(now_price(pid, base))} <s class="was">{inr(base)}</s> <span class="otag">{tag}</span><small>{small}</small></div>')
+
+
+OFFER_BAR = (f'<div class="offer-bar" id="offerBar"><b>Launch offer</b> 20% off all templates till {OFFER["ends_label"]}'
+             f'<span id="offerEarly"> · Extra ₹100 off for the first {OFFER["first"]} buyers (templates ₹199+): <b id="offerLeft">{OFFER["first"]}</b> left</span></div>') if OFFER else ""
+OFFER_NOTE = (f' Launch offer prices are valid till {OFFER["ends_label"]} 2026. The extra ₹100 off applies to the first {OFFER["first"]} orders, on templates priced ₹199 or more after the 20% discount.') if OFFER else ""
 
 
 def page(title, desc, body, fn=""):
@@ -50,7 +77,7 @@ def page(title, desc, body, fn=""):
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main">{nav_html}</nav></div></header>
+{OFFER_BAR}<header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main">{nav_html}</nav></div></header>
 {body}
 <footer><div class="wrap">
 <div class="cols">
@@ -77,6 +104,22 @@ def page(title, desc, body, fn=""):
 (function(){{
   var K = window.KS || {{}}, wa = function(msg){{ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); }};
   document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  var O = K.offer || {{}}, live = O.ends && Date.now() <= new Date(O.ends).getTime(), left = live ? Math.max(0, O.left || 0) : 0;
+  var rs = function(n){{ return "₹" + Number(n).toLocaleString("en-IN"); }}, bar = document.getElementById("offerBar");
+  if (bar) {{ if (!live) bar.remove(); else if (!left) document.getElementById("offerEarly").remove(); else document.getElementById("offerLeft").textContent = left; }}
+  var pick = function(d){{ return !live ? d.base : (left && d.early ? d.early : d.sale); }};
+  document.querySelectorAll("[data-pp]").forEach(function(el){{
+    var d = el.dataset, p = pick(d);
+    var tag = !live ? "" : (left && d.early ? "First " + left + " buyers · then " + rs(d.sale) + " till 31 Dec" : "Launch offer: 20% off till 31 Dec");
+    el.innerHTML = rs(p) + (live ? ' <s class="was">' + rs(d.base) + '</s> <span class="otag">' + tag + '</span>' : "") + " <small>" + d.small + "</small>";
+  }});
+  document.querySelectorAll("[data-buy]").forEach(function(a){{
+    if (!a.dataset.base) return; var p = pick(a.dataset);
+    a.dataset.price = p; a.textContent = a.dataset.label + " · " + rs(p);
+  }});
+  document.querySelectorAll("[data-tp]").forEach(function(td){{
+    if (!live) td.innerHTML = rs(td.dataset.base);
+  }});
   document.querySelectorAll("[data-buy]").forEach(function(a){{
     var id = a.dataset.buy, link = (K.pay || {{}})[id];
     if (link) {{ a.href = link; a.target = "_blank"; a.rel = "noopener"; }}
@@ -110,7 +153,9 @@ def page(title, desc, body, fn=""):
 
 
 def buy(pid, name, price, label="Buy now", cls="btn"):
-    return f'<a class="{cls}" href="contact.html" data-buy="{pid}" data-name="{name}" data-price="{price}">{label} · {inr(price)}</a>'
+    p = now_price(pid, price)
+    o = f' data-base="{price}" data-sale="{OFFER["sale"][pid]}" data-early="{OFFER["early"].get(pid, "")}"' if OFFER and pid in OFFER["sale"] else ""
+    return f'<a class="{cls}" href="contact.html" data-buy="{pid}" data-name="{name}" data-price="{p}" data-label="{label}"{o}>{label} · {inr(p)}</a>'
 
 
 ICONS = {"P1": "GST", "P2": "₹", "P3": "TDS", "P4": "EMI", "P5": "CA", "P6": "STK", "P7": "2B", "P8": "45"}
@@ -118,12 +163,19 @@ cards = []
 for pid, name, who, price, feats in PRODUCTS:
     li = "".join(f"<li>{f}</li>" for f in feats)
     slug = DETAIL[pid][0]
-    cards.append(f'<article class="card"><a class="thumb" href="{slug}"><img src="img/p{pid[1]}.jpg" alt="{name} Excel template screenshot" loading="lazy"></a><div class="card-top"><span class="ico">{ICONS[pid]}</span><span class="for">{who}</span></div><h3><a href="{slug}">{name}</a></h3><ul>{li}</ul><div class="price">{inr(price)} <small>one-time · incl. taxes</small></div><div class="card-actions"><a class="more" href="{slug}">See details</a>{buy(pid, name, price)}</div></article>')
+    cards.append(f'<article class="card"><a class="thumb" href="{slug}"><img src="img/p{pid[1]}.jpg" alt="{name} Excel template screenshot" loading="lazy"></a><div class="card-top"><span class="ico">{ICONS[pid]}</span><span class="for">{who}</span></div><h3><a href="{slug}">{name}</a></h3><ul>{li}</ul>{price_html(pid, price)}<div class="card-actions"><a class="more" href="{slug}">See details</a>{buy(pid, name, price)}</div></article>')
 bid, bname, bwho, bprice, bworth = BUNDLE
-cards.insert(0, f'<article class="card feature"><div class="card-top"><span class="ico">4in1</span><span class="badge">Best value · save {inr(bworth - bprice)}</span></div><h3>{bname}</h3><p class="bundle-desc">{bwho}.</p><div class="price">{inr(bprice)} <small><s>{inr(bworth)}</s></small></div>{buy(bid, bname, bprice, cls="btn warm")}</article>')
+cards.insert(0, f'<article class="card feature"><div class="card-top"><span class="ico">4in1</span><span class="badge">Best value · 4 in 1</span></div><h3>{bname}</h3><p class="bundle-desc">{bwho}.</p>{price_html(bid, bprice, f"4 templates worth {inr(bworth)}")}{buy(bid, bname, bprice, cls="btn warm")}</article>')
 
-rows = "".join(f"<tr><td>{n}</td><td>{w}</td><td class='r'>{inr(p)}</td></tr>" for _, n, w, p, _ in PRODUCTS)
-rows += f"<tr><td><b>{bname}</b></td><td>4 templates</td><td class='r'><b>{inr(bprice)}</b></td></tr>"
+
+def tbl_price(pid, base):
+    if not OFFER:
+        return inr(base)
+    return f"<span data-tp data-base='{base}'><s>{inr(base)}</s> {inr(OFFER['sale'][pid])}</span>"
+
+
+rows = "".join(f"<tr><td>{n}</td><td>{w}</td><td class='r'>{tbl_price(i, p)}</td></tr>" for i, n, w, p, _ in PRODUCTS)
+rows += f"<tr><td><b>{bname}</b></td><td>4 templates</td><td class='r'><b>{tbl_price(bid, bprice)}</b></td></tr>"
 rows += "<tr><td>GST Invoice Lite</td><td>Anyone</td><td class='r'>Free</td></tr>"
 
 index_body = f"""
@@ -175,7 +227,7 @@ index_body = f"""
 
 <section class="block" id="pricing">
 <h2>Pricing</h2>
-<p style="color:var(--muted);margin-top:0">All prices are in Indian Rupees and include applicable taxes. One-time payment, no subscription.</p>
+<p style="color:var(--muted);margin-top:0">All prices are in Indian Rupees and include applicable taxes. One-time payment, no subscription.{OFFER_NOTE}</p>
 <div style="overflow-x:auto"><table class="price-tbl"><thead><tr><th>Template</th><th>Made for</th><th class="r">Price</th></tr></thead><tbody>{rows}</tbody></table></div>
 </section>
 
@@ -329,7 +381,7 @@ pages = {
     "refund.html": ("Cancellation and Refund Policy — Kanakku Sheets", "Cancellation and refund policy for Kanakku Sheets digital templates.", refund_body),
     "shipping.html": ("Shipping and Delivery Policy — Kanakku Sheets", "How Kanakku Sheets delivers digital templates.", shipping_body),
 }
-pages.update(detail_pages(PRODUCTS, inr, buy))
+pages.update(detail_pages(PRODUCTS, inr, buy, price_html=price_html, offer=OFFER))
 
 import glob, json, re, html as _h
 PROD_LINK = {k: v[0] for k, v in DETAIL.items()}

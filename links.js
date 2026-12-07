@@ -13,5 +13,6 @@ window.KS = {
     P8: "",
     B1: ""
   },
+  offer: { ends: "2026-12-31T23:59:59+05:30", left: 25 },
   free: "https://drive.google.com/uc?export=download&id=1p4YsjelWnkY7o5h03NvghVHcssXsWA_U"
 };
