@@ -328,89 +328,93 @@ def make_audio(path, dur=28.5):
     from scipy.signal import butter, sosfilt
     sr = 44100; N = int(sr * dur); rng = np.random.default_rng(SEED)
     keys = [0, 2, -3, 5, -2, 3, 7, -5]; key = keys[SEED % len(keys)]
-    progs = [[(0, "M"), (7, "M"), (9, "m"), (5, "M")], [(9, "m"), (5, "M"), (0, "M"), (7, "M")], [(0, "M"), (9, "m"), (5, "M"), (7, "M")], [(5, "M"), (7, "M"), (9, "m"), (0, "M")]]
+    progs = [[(0, "M"), (9, "m"), (5, "M"), (7, "M")], [(0, "M"), (7, "M"), (9, "m"), (5, "M")], [(5, "M"), (0, "M"), (7, "M"), (9, "m")], [(9, "m"), (5, "M"), (0, "M"), (7, "M")]]
     pr = progs[(SEED // 7) % len(progs)]
-    bpm = 104 + (SEED % 4) * 4; beat = 60 / bpm; bar = 4 * beat
-    music = np.zeros((N, 2), np.float32); duck = np.ones(N, np.float32)
+    bpm = 96 + (SEED % 3) * 4; beat = 60 / bpm; bar = 4 * beat
+    mus = np.zeros((N, 2), np.float32); fx = np.zeros((N, 2), np.float32)
     def add(buf, sig, t, g=1.0, pan=0.0):
         i = int(t * sr)
-        if i >= N: return
+        if i >= N or i < 0: return
         j = min(N, i + len(sig)); s = sig[:j - i] * g; buf[i:j, 0] += s * (1 - pan); buf[i:j, 1] += s * (1 + pan)
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-    def ep(f, d, amp):
-        t = np.arange(int(sr * d)) / sr; mod = np.sin(2 * np.pi * f * 2 * t) * 1.2 * np.exp(-t * 5)
-        return (np.sin(2 * np.pi * f * t + mod) * np.exp(-t * 2.2) * np.minimum(1, t / .004) * amp).astype(np.float32)
+    def marimba(f, d=0.9, amp=1.0):
+        t = np.arange(int(sr * d)) / sr
+        s = np.sin(2 * np.pi * f * t) * np.exp(-t * 6) + 0.35 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t * 22) + 0.12 * np.sin(2 * np.pi * f * 9.2 * t) * np.exp(-t * 40)
+        return (s * np.minimum(1, t / .002) * amp).astype(np.float32)
+    def bell(f, d=1.8, amp=1.0):
+        t = np.arange(int(sr * d)) / sr
+        s = sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * dc) for m, a, dc in [(1, 1, 2.2), (2.76, .45, 3.5), (5.4, .2, 6), (8.93, .08, 9)])
+        return (s * np.minimum(1, t / .002) * amp / 1.6).astype(np.float32)
+    def pluck(f, d=0.6, amp=1.0):
+        n = int(sr * d); p = max(2, int(sr / f)); buf = rng.uniform(-1, 1, p).astype(np.float32); out = np.zeros(n, np.float32)
+        for i in range(n):
+            out[i] = buf[i % p]; buf[i % p] = 0.996 * 0.5 * (buf[i % p] + buf[(i + 1) % p])
+        return out * amp
     def pad(f, d, amp):
-        t = np.arange(int(sr * d)) / sr; s = sum(np.sin(2 * np.pi * f * (1 + dt) * t + p) for dt, p in [(0, 0), (.004, 1), (-.004, 2)]) / 3
-        return (s * np.minimum(1, t / .5) * np.minimum(1, (d - t) / .5) * amp).astype(np.float32)
+        t = np.arange(int(sr * d)) / sr
+        s = sum(np.sin(2 * np.pi * f * (1 + dt) * t + p) for dt, p in [(0, 0), (.003, 1), (-.003, 2), (.5, 0.5)]) / 4
+        return (s * np.minimum(1, t / .7) * np.minimum(1, (d - t) / .7) * amp).astype(np.float32)
     def bassn(f, d, amp):
-        t = np.arange(int(sr * d)) / sr; s = np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)
-        return (np.tanh(s * 1.5) * np.exp(-t * 3) * np.minimum(1, t / .005) * amp).astype(np.float32)
-    def kick():
-        t = np.arange(int(sr * .35)) / sr; f = 50 + 110 * np.exp(-t * 30); return (np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 9)).astype(np.float32)
-    def snare():
-        n = int(sr * .2); t = np.arange(n) / sr; nz = rng.standard_normal(n)
-        sos = butter(2, [1200, 6000], btype="band", fs=sr, output="sos")
-        return ((sosfilt(sos, nz) * 1.4 + np.sin(2 * np.pi * 190 * t) * .5) * np.exp(-t * 22)).astype(np.float32)
-    def hat(op=False):
-        n = int(sr * (.12 if op else .04)); t = np.arange(n) / sr; sos = butter(2, 7000, btype="high", fs=sr, output="sos")
-        return (sosfilt(sos, rng.standard_normal(n)) * np.exp(-t * (30 if op else 110))).astype(np.float32)
-    K, SN, HC, HO = kick(), snare(), hat(), hat(True)
-    t0 = 0; b = 0; intro = 2 * beat
+        t = np.arange(int(sr * d)) / sr; s = np.sin(2 * np.pi * f * t) + .25 * np.sin(4 * np.pi * f * t)
+        return (s * np.exp(-t * 2.5) * np.minimum(1, t / .006) * amp).astype(np.float32)
+    def softkick():
+        t = np.arange(int(sr * .3)) / sr; f = 45 + 70 * np.exp(-t * 25); return (np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 11)).astype(np.float32)
+    def shaker():
+        n = int(sr * .09); t = np.arange(n) / sr; sos = butter(2, [5000, 11000], btype="band", fs=sr, output="sos")
+        return (sosfilt(sos, rng.standard_normal(n)) * np.minimum(1, t / .015) * np.exp(-t * 45)).astype(np.float32)
+    def snap():
+        n = int(sr * .12); t = np.arange(n) / sr; sos = butter(2, [1500, 5000], btype="band", fs=sr, output="sos")
+        return (sosfilt(sos, rng.standard_normal(n)) * np.exp(-t * 40)).astype(np.float32)
+    K, SH, SN = softkick(), shaker(), snap()
+    t0 = 0.0; b = 0
+    melody_shapes = [[0, 2, 4, 2, 7, 4, 2, 0], [4, 2, 0, 2, 4, 4, 7, 4], [0, 4, 7, 9, 7, 4, 2, 4], [7, 4, 2, 0, 2, 4, 0, -1]]
+    scale = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]
     while t0 < dur:
         root, q = pr[b % 4]; r = 60 + key + root; ch = [r, r + (4 if q == "M" else 3), r + 7]
-        for m in ch: add(music, pad(hz(m - 12), bar + .3, .035), t0)
-        for k2 in [0, 1.5, 2.5]:
-            for m in ch: add(music, ep(hz(m), beat * 1.4, .045), t0 + k2 * beat, 1, .15)
-        bl = [(0, 1), (1.5, .5), (2, 1), (3.5, .5)]
-        for st, ln in bl: add(music, bassn(hz(r - 24 + (7 if st == 3.5 else 0)), beat * ln * .95, .22), t0 + st * beat)
-        lead = [ch[2] + 12, ch[1] + 12, ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[0] + 24, ch[2] + 12, ch[1] + 12]
-        if b % 2 == 1:
-            for s2, m in enumerate(lead): add(music, ep(hz(m), beat * .45, .03), t0 + s2 * beat / 2, 1, -.25 if s2 % 2 else .25)
-        if t0 >= intro:
+        for m in ch: add(mus, pad(hz(m - 12), bar + .4, .03), t0)
+        add(mus, bassn(hz(r - 24), beat * 1.8, .22), t0); add(mus, bassn(hz(r - 24 + 7), beat * .9, .14), t0 + 2.5 * beat); add(mus, bassn(hz(r - 24), beat * .9, .16), t0 + 3 * beat)
+        for k2, st in enumerate([0, .75, 1.5, 2.25, 3, 3.5]):
+            m = ch[k2 % 3] + (12 if k2 % 2 else 0); add(mus, pluck(hz(m), .5, .05), t0 + st * beat, 1, -.3 if k2 % 2 else .3)
+        if b >= 1:
+            shape = melody_shapes[(b + SEED) % 4]
+            for s2, deg in enumerate(shape):
+                if (s2 + b) % 3 == 2: continue
+                m = 72 + key + scale[max(0, deg)] if deg >= 0 else 71 + key
+                add(mus, marimba(hz(m), .7, .09), t0 + s2 * beat / 2, 1, .15)
+        if b >= 1:
             for k2 in range(4):
                 tk = t0 + k2 * beat
-                if k2 in (0, 2) or (k2 == 3 and b % 2): add(music, K, tk, .55); i = int(tk * sr); duck[i:i + int(sr * .18)] = np.minimum(duck[i:i + int(sr * .18)], np.linspace(.55, 1, int(sr * .18))[:max(0, min(N, i + int(sr * .18)) - i)])
-                if k2 in (1, 3): add(music, SN, tk, .28)
-                add(music, HC, tk + beat / 2, .10, .3); add(music, HC, tk, .06, -.3)
-            add(music, HO, t0 + 3.5 * beat, .07)
+                if k2 in (0, 2): add(mus, K, tk, .35)
+                if k2 in (1, 3): add(mus, SN, tk, .12, .1)
+                add(mus, SH, tk + beat / 2, .07, .35); add(mus, SH, tk, .04, -.35)
         t0 += bar; b += 1
-    music *= duck[:, None]
-    env = np.minimum(1, np.arange(N) / (sr * .8)) * np.minimum(1, (N - np.arange(N)) / (sr * 1.6)); music *= env[:, None]
-    music /= np.max(np.abs(music)) / .62
-    fx = np.zeros((N, 2), np.float32)
-    def whoosh(d=.45, f0=250, f1=3500):
-        n = int(sr * d); nz = rng.standard_normal(n).astype(np.float32); out = np.zeros(n, np.float32)
-        for qq in range(0, n, 512):
-            fc = f0 * (f1 / f0) ** (qq / n); sos = butter(2, [max(60, fc * .6), min(sr / 2 - 200, fc * 1.4)], btype="band", fs=sr, output="sos"); out[qq:qq + 512] = sosfilt(sos, nz[qq:qq + 512])
-        return out * np.sin(np.pi * np.arange(n) / n) ** 2 / (np.max(np.abs(out)) + 1e-9)
-    def pop(f0=720, f1=260, d=.12):
-        t = np.arange(int(sr * d)) / sr; return (np.sin(2 * np.pi * np.cumsum(f0 * (f1 / f0) ** (t / d)) / sr) * np.exp(-t * 26)).astype(np.float32)
-    def tick():
-        t = np.arange(int(sr * .07)) / sr; return ((np.sin(2 * np.pi * 2100 * t) * .6 + np.sin(2 * np.pi * 3150 * t) * .3) * np.exp(-t * 70)).astype(np.float32)
-    def chime(f=1318.5, d=1.6):
-        t = np.arange(int(sr * d)) / sr
-        return (sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * dc) for m, a, dc in [(1, 1, 2.5), (2.0, .5, 4), (3.01, .3, 6), (4.17, .15, 8)]) * np.minimum(1, t / .002) / 2).astype(np.float32)
-    def impact():
-        t = np.arange(int(sr * .6)) / sr; f = 40 + 80 * np.exp(-t * 12)
-        return (np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 5)).astype(np.float32)
-    def riser(d=1.2):
-        n = int(sr * d); w = whoosh(d, 200, 6000); return w * np.linspace(0, 1, n) ** 2
-    for tt in [.12, 3.42, 10.42, 17.42, 22.42]: add(fx, whoosh(), tt, .32)
-    add(fx, whoosh(.5, 400, 5000), .4, .25, -.35); add(fx, whoosh(.5, 400, 5000), .65, .25, .35)
-    add(fx, impact(), .9, .35)
-    add(fx, whoosh(.7, 150, 1800), 4.0, .38); add(fx, impact(), 4.9, .3)
-    for tt, g in [(1.4, .3), (5.1, .22), (6.1, .45)] + [(5.7, .4), (7.6, .4)][:len(HLS)]: add(fx, pop(), tt, g)
-    for k2, tt in enumerate([11.0, 12.3, 13.6]): add(fx, whoosh(.35, 500, 3800), tt - .05, .22, .3); add(fx, pop(640 + k2 * 120, 300 + k2 * 60), tt + .3, .45)
-    for k2, tt in enumerate([18.2, 18.8, 19.4, 20.0]): add(fx, tick(), tt + .25, .45, -.2 + k2 * .13)
-    add(fx, riser(1.0), 21.4, .2); add(fx, whoosh(.8, 120, 1500), 22.7, .35); add(fx, impact(), 23.5, .38)
-    add(fx, chime(), 23.55, .4); add(fx, chime(1760, 1.2), 23.68, .2); add(fx, pop(820, 420), 24.5, .42); add(fx, chime(1568, 1.4), 25.2, .18)
-    mix = music * .6 + fx; mix /= max(1.0, np.max(np.abs(mix)) / .9)
+    env = np.minimum(1, np.arange(N) / (sr * 1.2)) * np.minimum(1, (N - np.arange(N)) / (sr * 2.2)); mus *= env[:, None]
+    mus /= np.max(np.abs(mus)) / .6
+    def gliss(start, up=True, step=.045, g=.22, notes=5):
+        sc = [0, 2, 4, 7, 9, 12, 14, 16]; base = 72 + key
+        seq = sc[:notes] if up else sc[:notes][::-1]
+        for i, d in enumerate(seq): add(fx, marimba(hz(base + d), .5), start + i * step, g, -.4 + .8 * i / max(1, notes - 1))
+    def sparkle(start, g=.18):
+        for i, d in enumerate([24, 28, 31, 36]): add(fx, bell(hz(60 + key + d), 1.0), start + i * .06, g * (1 - i * .15), .3 - i * .2)
+    for tt in [3.4, 10.4, 17.4, 22.4]: gliss(tt, up=True)
+    gliss(.2, True, .05, .2, 6)
+    add(fx, bell(hz(76 + key), 1.6), 1.4, .22)
+    for tt, d in [(5.1, 0), (6.1, 4), (5.7, 7), (7.6, 12)][:2 + len(HLS)]: add(fx, marimba(hz(84 + key + d), .6), tt, .32)
+    for k2, tt in enumerate([11.3, 12.6, 13.9]): add(fx, marimba(hz(72 + key + [0, 4, 7][k2]), .8), tt, .38); add(fx, marimba(hz(84 + key + [0, 4, 7][k2]), .6), tt + .02, .15)
+    for k2, tt in enumerate([18.45, 19.05, 19.65, 20.25]): add(fx, pluck(hz(79 + key + [0, 2, 4, 7][k2]), .5), tt, .3, -.2 + k2 * .13)
+    sparkle(23.5, .22); add(fx, bell(hz(67 + key), 2.2), 23.5, .25)
+    add(fx, marimba(hz(91 + key), .6), 24.5, .3); sparkle(25.3, .12)
+    mix = mus * .7 + fx * .9; mix /= max(1.0, np.max(np.abs(mix)) / .9)
     wavfile.write(path, sr, (mix * 32767).astype(np.int16))
+
 
 if __name__ == "__main__":
     out = os.path.abspath(SPEC["out"]); work = out + "_parts"; os.makedirs(work, exist_ok=True)
     only = sys.argv[2] if len(sys.argv) > 2 else None
+    if only == "audio":
+        wav = out + ".a.wav"; make_audio(wav); tmpout = out + ".tmp.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", out, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", tmpout], check=True)
+        os.replace(tmpout, out); os.remove(wav); os.rmdir(work); print("audio replaced", out); sys.exit()
     if only == "preview":
         t0 = 0
         for name, fn, dur in SCENES:

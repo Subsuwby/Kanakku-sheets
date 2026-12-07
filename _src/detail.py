@@ -95,7 +95,7 @@ def detail_pages(PRODUCTS, inr, buy, free_note=True):
 
 <section class="block vid-block">
 <h2>See it in 30 seconds</h2>
-<video class="short" controls playsinline preload="none" poster="img/posters/p{n}.jpg" src="media/short-{VIDEO[pid]}.mp4"></video>
+<video class="short" controls playsinline preload="none" poster="img/posters/p{n}.jpg" src="media/short-{VIDEO[pid]}{'' if pid == 'P1' else '-v2'}.mp4"></video>
 </section>
 
 <section class="block">
