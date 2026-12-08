@@ -8,6 +8,8 @@ FD = "/usr/share/fonts/truetype/google-fonts/"
 SERIF = FD + "Lora-Variable.ttf"; SB = FD + "ofl/firasans/FiraSans-Bold.ttf"; SR = FD + "ofl/firasans/FiraSans-SemiBold.ttf"
 DJB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 SPEC = json.load(open(sys.argv[1], encoding="utf-8"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pace
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SEED = sum(map(ord, SPEC.get("product", "x")))
 RNG = np.random.default_rng(SEED)
@@ -323,9 +325,12 @@ def scene5(t, tg):
     return c
 
 SCENES = [("a", scene1, S1), ("b", scene2, S2), ("c", scene3, S3), ("d", scene4, S4), ("e", scene5, S5)]
+# "pace": "fast" in the spec plays each scene faster (see pace.py)
+SCENES = [(n, (lambda f, k: (lambda t, tg: f(t * k, tg)))(fn, k), d / k) for (n, fn, d), k in zip(SCENES, pace.speeds(SPEC))]
 
 # ---------- audio: composed track with drums, bass, keys, lead + sound effects ----------
-def make_audio(path, dur=28.5):
+def make_audio(path, dur=None):
+    dur = dur or pace.total(SPEC); R = lambda x: pace.remap(SPEC, x)
     from scipy.io import wavfile
     from scipy.signal import butter, sosfilt
     sr = 44100; N = int(sr * dur); rng = np.random.default_rng(SEED)
@@ -398,14 +403,14 @@ def make_audio(path, dur=28.5):
         for i, d in enumerate(seq): add(fx, marimba(hz(base + d), .5), start + i * step, g, -.4 + .8 * i / max(1, notes - 1))
     def sparkle(start, g=.18):
         for i, d in enumerate([24, 28, 31, 36]): add(fx, bell(hz(60 + key + d), 1.0), start + i * .06, g * (1 - i * .15), .3 - i * .2)
-    for tt in [3.4, 10.4, 17.4, 22.4]: gliss(tt, up=True)
+    for tt in [3.4, 10.4, 17.4, 22.4]: gliss(R(tt), up=True)
     gliss(.2, True, .05, .2, 6)
-    add(fx, bell(hz(76 + key), 1.6), 1.4, .22)
-    for tt, d in [(5.1, 0), (6.1, 4), (5.7, 7), (7.6, 12)][:2 + len(HLS)]: add(fx, marimba(hz(84 + key + d), .6), tt, .32)
-    for k2, tt in enumerate([11.3, 12.6, 13.9]): add(fx, marimba(hz(72 + key + [0, 4, 7][k2]), .8), tt, .38); add(fx, marimba(hz(84 + key + [0, 4, 7][k2]), .6), tt + .02, .15)
-    for k2, tt in enumerate([18.45, 19.05, 19.65, 20.25]): add(fx, pluck(hz(79 + key + [0, 2, 4, 7][k2]), .5), tt, .3, -.2 + k2 * .13)
-    sparkle(23.5, .22); add(fx, bell(hz(67 + key), 2.2), 23.5, .25)
-    add(fx, marimba(hz(91 + key), .6), 24.5, .3); sparkle(25.3, .12)
+    add(fx, bell(hz(76 + key), 1.6), R(1.4), .22)
+    for tt, d in [(5.1, 0), (6.1, 4), (5.7, 7), (7.6, 12)][:2 + len(HLS)]: add(fx, marimba(hz(84 + key + d), .6), R(tt), .32)
+    for k2, tt in enumerate([11.3, 12.6, 13.9]): add(fx, marimba(hz(72 + key + [0, 4, 7][k2]), .8), R(tt), .38); add(fx, marimba(hz(84 + key + [0, 4, 7][k2]), .6), R(tt) + .02, .15)
+    for k2, tt in enumerate([18.45, 19.05, 19.65, 20.25]): add(fx, pluck(hz(79 + key + [0, 2, 4, 7][k2]), .5), R(tt), .3, -.2 + k2 * .13)
+    sparkle(R(23.5), .22); add(fx, bell(hz(67 + key), 2.2), R(23.5), .25)
+    add(fx, marimba(hz(91 + key), .6), R(24.5), .3); sparkle(R(25.3), .12)
     mix = mus * .7 + fx * .9; mix /= max(1.0, np.max(np.abs(mix)) / .9)
     wavfile.write(path, sr, (mix * 32767).astype(np.int16))
 

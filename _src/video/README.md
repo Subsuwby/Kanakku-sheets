@@ -9,3 +9,6 @@ Screenshots: img/p1.jpg (GST invoice) p2 (cash book) p3 (TDS register) p4 (budge
 Same spec keys. Perspective 3D cards, extruded titles, moving grid floor, particles, rotating product box, composed music with drums and sound effects (different key and tempo per product). About 75 seconds per video. Delete the <out>_parts folder before committing.
 Avoid ₹ in title1/title2/hook lines/product (the serif font has no ₹ glyph); ₹ is fine in price, steps and list.
 Past specs: _src/video/specs/*.json
+
+Fast pace (use for all new Shorts from 15 Dec 2026): add "pace": "fast" to the spec. Every scene plays faster, so the Short is about 18.5 s instead of 28.5 s and the hook is on screen inside the first second. set_music.py reads the same key and cuts the music to match. Timings live in _src/video/pace.py.
+Hook first: hook_top + hook_lines must state the viewer's problem or a due date as a question (e.g. "GSTR-3B DUE 20TH" / "ITC not" / "matched yet?"), never the product name.

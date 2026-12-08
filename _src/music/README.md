@@ -26,6 +26,9 @@ From the YouTube Audio Library (downloaded by the channel owner). Use only in vi
 | sfx/click.mp3 | Pen Clicking (SFX) | taps on steps and checkmarks |
 | sfx/riser.mp3 | Suspense Builder (SFX) | short build into the price |
 
+Upbeat pool (use these for new Shorts; they suit the fast pace): free-me, manifest-it, statement, no-turning-back, beat-your-competition, take-you-home-tonight, golden, drop, mission-to-mars, spring-in-my-step. The slower tracks (bunny-hop, if-i-had-a-chicken, jazz-in-paris, dark-tranquility, still-standing, retro, not-for-nothing, inception, forgiveness) are kept for older videos only.
+Popular chart or film songs are never used: they are not licensed for this channel and would get copyright claims.
+
 Add music to a rendered Short:
 
     python3 _src/video/set_music.py _src/video/specs/<k>.json _src/music/<track>.mp3 m

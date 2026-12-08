@@ -4,6 +4,8 @@ import numpy as np
 DUR = 28.5
 SR = 44100
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import pace
 REPO = os.path.dirname(os.path.dirname(HERE))
 SFX_DIR = os.path.join(REPO, "_src", "music", "sfx")
 CLICK_TIMES = [11.3, 12.6, 13.9, 18.45, 19.05, 19.65, 20.25]
@@ -40,7 +42,7 @@ def beats_and_energy(a):
     return beats, db, 60 * fps / lag
 
 
-def best_offset(a):
+def best_offset(a, DUR=DUR):
     beats, db, bpm = beats_and_energy(a)
     total = len(db) / 10
     best, bo = -1e9, 0.0
@@ -69,7 +71,7 @@ def place(buf, clip, t, g):
     buf[s:s + len(clip)] += clip * g
 
 
-def sfx_layer(n):
+def sfx_layer(n, R=lambda x: x):
     fx = np.zeros((n, 2), np.float32)
     click = os.path.join(SFX_DIR, "click.mp3")
     riser = os.path.join(SFX_DIR, "riser.mp3")
@@ -78,20 +80,22 @@ def sfx_layer(n):
         c = c / (np.abs(c).max() + 1e-9)
         for k, t in enumerate(CLICK_TIMES):
             pan = -0.25 + 0.5 * (k % 2)
-            place(fx, c * np.array([1 - pan, 1 + pan], np.float32), t - 0.01, 0.22)
+            place(fx, c * np.array([1 - pan, 1 + pan], np.float32), R(t) - 0.01, 0.22)
     if os.path.exists(riser):
         r = load(riser)[int(10.8 * SR):int(13.4 * SR)].copy()
         r /= (np.abs(r).max() + 1e-9)
         L = len(r)
         env = np.linspace(0, 1, L) ** 2
         env[-int(0.06 * SR):] *= np.linspace(1, 0, int(0.06 * SR))
-        place(fx, r * env[:, None], PRICE_T - L / SR, 0.30)
+        place(fx, r * env[:, None], R(PRICE_T) - L / SR, 0.30)
     return fx
 
 
-def render(music, out_wav, offset=None, fx=True):
+def render(music, out_wav, offset=None, fx=True, spec=None):
+    spec = spec or {}
+    DUR = pace.total(spec); R = lambda x: pace.remap(spec, x); PT = R(PRICE_T)
     a = load(music)
-    off, bpm = best_offset(a) if offset is None else (offset, 0)
+    off, bpm = best_offset(a, DUR) if offset is None else (offset, 0)
     s = int(off * SR)
     n = int(DUR * SR)
     seg = a[s:s + n].copy()
@@ -102,12 +106,12 @@ def render(music, out_wav, offset=None, fx=True):
     fi, fo = int(0.03 * SR), int(2.2 * SR)
     g[:fi] = np.linspace(0, 1, fi)
     g[-fo:] = np.linspace(1, 0, fo) ** 1.6
-    d0, d1 = int((PRICE_T - 0.55) * SR), int(PRICE_T * SR)
+    d0, d1 = int((PT - 0.55) * SR), int(PT * SR)
     g[d0:d1] *= np.linspace(1, 0.72, d1 - d0)
     g[d1:d1 + int(0.25 * SR)] *= np.linspace(0.72, 1, int(0.25 * SR))
     mix = seg * g[:, None] * 0.8
     if fx:
-        mix += sfx_layer(n)
+        mix += sfx_layer(n, R)
     tmp = out_wav + ".raw.wav"
     pcm = (np.clip(mix / max(1.0, np.abs(mix).max() / 0.98), -1, 1) * 32767).astype("<i2")
     with wave.open(tmp, "wb") as w:
@@ -128,7 +132,7 @@ def apply(spec_path, music, suffix, offset=None):
             name = name[: -len(s)]
     dst = os.path.join(os.path.dirname(src), f"{name}-{suffix}.mp4")
     wav = tempfile.mktemp(suffix=".wav")
-    off, bpm = render(music, wav, offset)
+    off, bpm = render(music, wav, offset, spec=spec)
     tmp = dst[:-4] + ".tmp.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-i", wav, "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", tmp], check=True)
