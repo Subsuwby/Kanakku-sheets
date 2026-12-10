@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMI Formula in Excel: Calculate Loan EMI with PMT (Step by Step, 2026) | Kanakku Sheets</title>
+<meta name="description" content="EMI formula in Excel using PMT: syntax, a ₹5 lakh worked example, amortisation schedule with IPMT/PPMT, and common mistakes to avoid.">
+<link rel="canonical" href="https://subsuwby.github.io/Kanakku-sheets/emi-formula-in-excel-pmt.html">
+<meta property="og:title" content="EMI Formula in Excel: Calculate Loan EMI with PMT (Step by Step, 2026) | Kanakku Sheets">
+<meta property="og:description" content="EMI formula in Excel using PMT: syntax, a ₹5 lakh worked example, amortisation schedule with IPMT/PPMT, and common mistakes to avoid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subsuwby.github.io/Kanakku-sheets/emi-formula-in-excel-pmt.html">
+<meta name="theme-color" content="#0F4A37">
+<meta name="google-site-verification" content="VyTBWdYrG0YWo4KMHCA8qRo0Wnt52155ubO1iBd_K5U" />
+<meta name="google-site-verification" content="1lYSpRWSPun77ElB4LQMgVEnWXjw2ZNP0IqLtXVt9nQ" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="offer-bar" id="offerBar"><b>Launch offer</b> 20% off all templates till 31 Dec<span id="offerEarly"> · Extra ₹100 off for the first 25 buyers (templates ₹199+): <b id="offerLeft">25</b> left</span></div><header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › EMI Formula in Excel: Calculate Loan EMI with PMT (Step by Step, 2026)</nav>
+<div class="doc article"><article>
+<h1>EMI Formula in Excel: Calculate Loan EMI with PMT (Step by Step, 2026)</h1>
+<p class="lead"><strong>Short answer:</strong> Type <code>=PMT(annual_rate/12, years*12, -loan_amount)</code> in any Excel cell. For a ₹5,00,000 loan at 11% a year for 3 years, <code>=PMT(11%/12, 36, -500000)</code> gives an EMI of ₹16,369. The PMT function uses the same reducing-balance formula banks use: EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1).</p>
+
+<h2>The EMI formula banks use</h2>
+<p>Almost every Indian bank and NBFC calculates EMI on a reducing balance. Each month, interest is charged only on the principal still outstanding, and the rest of the EMI repays principal.</p>
+<ul>
+<li><strong>P</strong> = loan amount (principal)</li>
+<li><strong>r</strong> = monthly interest rate = annual rate ÷ 12 (11% a year = 0.11 ÷ 12 = 0.009167)</li>
+<li><strong>n</strong> = tenure in months (3 years = 36)</li>
+</ul>
+<p>EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1). You can type this directly in Excel as <code>=B1*B2/12*(1+B2/12)^B3/((1+B2/12)^B3-1)</code>, but PMT is shorter and harder to get wrong.</p>
+
+<h2>PMT function syntax</h2>
+<p><code>=PMT(rate, nper, pv, [fv], [type])</code></p>
+<table>
+<thead><tr><th>Argument</th><th>What to enter for a loan EMI</th></tr></thead>
+<tbody>
+<tr><td>rate</td><td>Annual rate ÷ 12, e.g. <code>11%/12</code></td></tr>
+<tr><td>nper</td><td>Number of monthly EMIs, e.g. <code>3*12</code> or <code>36</code></td></tr>
+<tr><td>pv</td><td>Loan amount. Put a minus sign before it so the EMI shows as a positive number</td></tr>
+<tr><td>fv</td><td>Leave blank (balance after last EMI is zero)</td></tr>
+<tr><td>type</td><td>Leave blank or 0 for EMI paid at month-end; 1 if paid at the start (advance EMI)</td></tr>
+</tbody>
+</table>
+<p>The most common mistake is mixing units: using 11% instead of 11%/12, or 3 instead of 36. Microsoft's own help page warns that rate and nper must use the same period.</p>
+
+<h2>Step-by-step EMI sheet in Excel</h2>
+<ol>
+<li>In A1:A3 type <em>Loan amount</em>, <em>Annual interest rate</em>, <em>Tenure (years)</em>.</li>
+<li>In B1:B3 enter 500000, 11%, 3.</li>
+<li>In A5 type <em>Monthly EMI</em> and in B5 enter <code>=PMT(B2/12, B3*12, -B1)</code>. Result: ₹16,369.36.</li>
+<li>In A6 type <em>Total paid</em>: <code>=B5*B3*12</code> → ₹5,89,296.91.</li>
+<li>In A7 type <em>Total interest</em>: <code>=B6-B1</code> → ₹89,296.91.</li>
+</ol>
+<p>To show amounts with Indian commas (5,89,297 instead of 589,297), use Format Cells → Custom → <code>[&gt;=10000000]##\,##\,##\,##0;[&gt;=100000]##\,##\,##0;##,##0</code>.</p>
+
+<h2>Worked example: first three months of the schedule</h2>
+<p>Same loan: ₹5,00,000 at 11% for 36 months, EMI ₹16,369.36.</p>
+<table>
+<thead><tr><th>Month</th><th>Opening balance (₹)</th><th>Interest (₹)</th><th>Principal (₹)</th><th>Closing balance (₹)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>5,00,000.00</td><td>4,583.33</td><td>11,786.03</td><td>4,88,213.97</td></tr>
+<tr><td>2</td><td>4,88,213.97</td><td>4,475.29</td><td>11,894.06</td><td>4,76,319.91</td></tr>
+<tr><td>3</td><td>4,76,319.91</td><td>4,366.27</td><td>12,003.09</td><td>4,64,316.82</td></tr>
+</tbody>
+</table>
+<p>Interest each month = opening balance × 11% ÷ 12. Principal = EMI − interest. In Excel you can also get these directly with <code>=IPMT(11%/12, month, 36, -500000)</code> and <code>=PPMT(11%/12, month, 36, -500000)</code>, then drag down 36 rows for the full amortisation schedule.</p>
+
+<h2>Longer tenure, much more interest</h2>
+<p>A ₹30,00,000 home loan at 8.5% for 20 years (240 months): <code>=PMT(8.5%/12, 240, -3000000)</code> = ₹26,035 a month. Total interest over 20 years ≈ ₹32,48,327, more than the loan itself. Change B3 to 15 and watch the EMI rise but total interest fall. This is why a small prepayment early in the loan saves far more than one near the end. The rates here are only examples; use the rate on your sanction letter.</p>
+
+<h2>Plan the EMI inside your monthly budget</h2>
+<p>An EMI is only half the picture. The other half is whether your salary covers it after rent, groceries, SIPs and insurance. The <a href="budget-emi-planner-excel.html">Personal Budget &amp; EMI Planner</a> has the PMT formulas, a full amortisation schedule and a monthly budget on one workbook, so you can see how a new loan changes your savings before you sign. If you also bill customers, try our <a href="index.html#free">free GST Invoice Lite</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Why does PMT show a negative EMI?</h3>
+<p>Excel treats money you pay out as negative. Enter the loan amount as <code>-500000</code> (or wrap the formula in <code>ABS()</code>) to get a positive EMI.</p>
+<h3>Does the PMT EMI match my bank's EMI exactly?</h3>
+<p>It matches for a standard reducing-balance loan with monthly EMIs paid at month-end. Small differences come from processing fees, broken-period interest for the first month, or rate rounding. PMT covers principal and interest only, not fees or insurance.</p>
+<h3>How do I find how many months a loan will take if I fix the EMI?</h3>
+<p>Use <code>=NPER(rate/12, EMI, -loan_amount)</code>. For example, <code>=NPER(11%/12, 20000, -500000)</code> tells you how many ₹20,000 EMIs clear a ₹5,00,000 loan at 11%.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://support.microsoft.com/en-us/office/pmt-function-0214da64-9a63-4996-bc20-214433fa6441">Microsoft Support: PMT function</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/functions/ppmt-function">Microsoft Support: PPMT function</a></li>
+<li><a href="https://www.bajajfinserv.in/emi-calculation-in-reducing-balance-method">Bajaj Finserv: EMI calculation using the reducing balance method</a></li>
+<li><a href="https://cleartax.in/glossary/emi">ClearTax: What is EMI</a></li>
+</ul>
+<p class="disclaimer"><em>Verify against official notifications before filing. Not tax advice.</em></p>
+</article>
+
+<div class="cta-box"><b>Save time with a ready-made template</b><p>Personal Budget &amp; EMI Planner: sample data, Start Here sheet, works in Excel and Google Sheets.</p><a class="btn warm" href="budget-emi-planner-excel.html">See the template</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Templates</h4><ul><li><a href="gst-billing-excel-template.html">GST Invoice & Billing</a></li><li><a href="cash-book-ledger-excel.html">Cash Book & Party Ledger</a></li><li><a href="tds-register-excel-2026-27.html">TDS Register</a></li><li><a href="budget-emi-planner-excel.html">Personal Budget & EMI Calculator</a></li><li><a href="ca-inter-study-planner-excel.html">CA Inter Study Planner</a></li><li><a href="stock-register-excel-gst.html">Stock & Inventory Register</a></li><li><a href="gstr-2b-reconciliation-excel.html">GSTR-2B Reconciliation</a></li><li><a href="msme-45-day-payment-tracker-excel.html">MSME 45-Day Payment Tracker</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by S Sumanth, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<dialog id="payDlg" class="pay">
+<button class="x" id="payClose" type="button" aria-label="Close">×</button>
+<p class="eyebrow">Pay by UPI</p>
+<h3 id="payName"></h3>
+<div class="amt" id="payAmt"></div>
+<ol>
+<li><a class="btn" id="payUpi" href="#">Pay with GPay / PhonePe / Paytm</a><span class="note">Or pay to UPI ID <b id="payId"></b> <button class="btn ghost sm" id="payCopy" type="button">Copy UPI ID</button></span></li>
+<li><a class="btn warm" id="payWa" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a><span class="note">Your download link comes on WhatsApp within a few hours (10 am – 10 pm).</span></li>
+</ol>
+</dialog>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  var O = K.offer || {}, live = O.ends && Date.now() <= new Date(O.ends).getTime(), left = live ? Math.max(0, O.left || 0) : 0;
+  var rs = function(n){ return "₹" + Number(n).toLocaleString("en-IN"); }, bar = document.getElementById("offerBar");
+  if (bar) { if (!live) bar.remove(); else if (!left) document.getElementById("offerEarly").remove(); else document.getElementById("offerLeft").textContent = left; }
+  var pick = function(d){ return !live ? d.base : (left && d.early ? d.early : d.sale); };
+  document.querySelectorAll("[data-pp]").forEach(function(el){
+    var d = el.dataset, p = pick(d);
+    var tag = !live ? "" : (left && d.early ? "First " + left + " buyers · then " + rs(d.sale) + " till 31 Dec" : "Launch offer: 20% off till 31 Dec");
+    el.innerHTML = rs(p) + (live ? ' <s class="was">' + rs(d.base) + '</s> <span class="otag">' + tag + '</span>' : "") + " <small>" + d.small + "</small>";
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    if (!a.dataset.base) return; var p = pick(a.dataset);
+    a.dataset.price = p; a.textContent = a.dataset.label + " · " + rs(p);
+  });
+  document.querySelectorAll("[data-tp]").forEach(function(td){
+    if (!live) td.innerHTML = rs(td.dataset.base);
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "#"; a.addEventListener("click", function(e){ e.preventDefault(); openPay(a.dataset.name, a.dataset.price); }); }
+  });
+  var dlg = document.getElementById("payDlg");
+  function openPay(name, price){
+    var upi = "upi://pay?pa=" + encodeURIComponent(K.upi) + "&pn=" + encodeURIComponent("Kanakku Sheets") + "&am=" + price + ".00&cu=INR&tn=" + encodeURIComponent(name);
+    document.getElementById("payName").textContent = name;
+    document.getElementById("payAmt").textContent = "₹" + Number(price).toLocaleString("en-IN");
+    document.getElementById("payUpi").href = upi;
+    document.getElementById("payId").textContent = K.upi;
+    document.getElementById("payWa").href = wa("Hi, I paid ₹" + price + " by UPI for " + name + ". Payment screenshot attached. My email: ");
+    document.getElementById("payCopy").textContent = "Copy UPI ID";
+    dlg.showModal();
+  }
+  document.getElementById("payCopy").addEventListener("click", function(){
+    var b = this; navigator.clipboard.writeText(K.upi).then(function(){ b.textContent = "Copied"; }, function(){ b.textContent = K.upi; });
+  });
+  document.getElementById("payClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>
