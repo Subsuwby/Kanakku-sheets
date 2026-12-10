@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Register Format in Excel with GST: Columns, Formulas and a Worked Example (2026) | Kanakku Sheets</title>
+<meta name="description" content="Stock register format in Excel with GST: Rule 56 columns, SUMIFS formulas for closing stock, ITC on lost goods and samples, and a worked example in ₹.">
+<link rel="canonical" href="https://subsuwby.github.io/Kanakku-sheets/stock-register-format-excel-gst.html">
+<meta property="og:title" content="Stock Register Format in Excel with GST: Columns, Formulas and a Worked Example (2026) | Kanakku Sheets">
+<meta property="og:description" content="Stock register format in Excel with GST: Rule 56 columns, SUMIFS formulas for closing stock, ITC on lost goods and samples, and a worked example in ₹.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subsuwby.github.io/Kanakku-sheets/stock-register-format-excel-gst.html">
+<meta name="theme-color" content="#0F4A37">
+<meta name="google-site-verification" content="VyTBWdYrG0YWo4KMHCA8qRo0Wnt52155ubO1iBd_K5U" />
+<meta name="google-site-verification" content="1lYSpRWSPun77ElB4LQMgVEnWXjw2ZNP0IqLtXVt9nQ" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="offer-bar" id="offerBar"><b>Launch offer</b> 20% off all templates till 31 Dec<span id="offerEarly"> · Extra ₹100 off for the first 25 buyers (templates ₹199+): <b id="offerLeft">25</b> left</span></div><header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Stock Register Format in Excel with GST: Columns, Formulas and a Worked Example (2026)</nav>
+<div class="doc article"><article>
+<h1>Stock Register Format in Excel with GST: Columns, Formulas and a Worked Example (2026)</h1>
+<p class="lead"><strong>Short answer:</strong> A GST-ready stock register keeps, for every item, the opening balance, goods received, goods supplied, goods lost, stolen, destroyed, written off or given away as gifts or free samples, and the closing balance. That list comes straight from Rule 56(2) of the CGST Rules. In Excel you need one transaction sheet and one summary sheet, and the closing stock formula is simply <code>Opening + Inward − Outward − Other outgo</code>.</p>
+
+<h2>Why GST law cares about your stock register</h2>
+<p>Section 35(1) of the CGST Act asks every registered person to keep a true and correct account of the "stock of goods", along with purchase and sales records, at the principal place of business shown in the registration certificate. Rule 56(2) spells out what that stock account must show. Composition dealers under section 10 are exempt from this particular stock account, but regular taxpayers are not.</p>
+<p>The rule matters because of Section 35(6): if an officer finds goods that are not accounted for, the tax on them is worked out as if they had been supplied, under the demand provisions of the Act. A missing or messy stock register is one of the easiest ways for a small wholesaler to end up paying tax on stock that was actually damaged or still in the godown.</p>
+<p>The books can be kept in electronic form, so an Excel register is acceptable, but keep a backup. CBIC's own guidance says accounts must be preserved for 72 months (six years) from the due date of the annual return for that year.</p>
+
+<h2>Columns your Excel stock register needs</h2>
+<p><strong>Sheet 1: Transactions</strong> (one row per bill or movement)</p>
+<ul>
+<li>Date</li>
+<li>Item code and item name</li>
+<li>HSN code</li>
+<li>Type: In (purchase), Out (sale), Return In, Return Out, Lost/Damaged, Free sample/Gift</li>
+<li>Quantity and unit (Nos, Kg, Box, Ream)</li>
+<li>Bill or invoice number and party name</li>
+<li>Rate before GST and GST rate</li>
+</ul>
+<p><strong>Sheet 2: Item summary</strong> (one row per item)</p>
+<ul>
+<li>Opening quantity</li>
+<li>Total inward (purchases plus sales returns)</li>
+<li>Total outward (sales plus purchase returns)</li>
+<li>Lost, damaged, written off, free samples and gifts (keep this as its own column)</li>
+<li>Closing quantity, cost rate, closing value</li>
+<li>Reorder level and a reorder alert</li>
+</ul>
+<p>The separate "lost / free sample" column is the GST-specific part. Section 17(5)(h) of the CGST Act blocks input tax credit on goods lost, stolen, destroyed, written off or disposed of as gifts or free samples, so you need these quantities on their own line to work out how much credit to reverse.</p>
+
+<h2>Formulas to use</h2>
+<p>Assume the Transactions sheet is named <code>Txn</code>, with item code in column B, type in column D and quantity in column E. On the summary sheet, with item code in column A:</p>
+<ul>
+<li>Inward: <code>=SUMIFS(Txn!E:E,Txn!B:B,A2,Txn!D:D,"In")+SUMIFS(Txn!E:E,Txn!B:B,A2,Txn!D:D,"Return In")</code></li>
+<li>Outward: <code>=SUMIFS(Txn!E:E,Txn!B:B,A2,Txn!D:D,"Out")+SUMIFS(Txn!E:E,Txn!B:B,A2,Txn!D:D,"Return Out")</code></li>
+<li>Lost / samples: <code>=SUMIFS(Txn!E:E,Txn!B:B,A2,Txn!D:D,"Lost/Damaged")+SUMIFS(Txn!E:E,Txn!B:B,A2,Txn!D:D,"Free sample/Gift")</code></li>
+<li>Closing quantity: <code>=B2+C2-D2-E2</code></li>
+<li>Closing value: <code>=F2*G2</code></li>
+<li>Reorder alert: <code>=IF(F2&lt;H2,"Reorder","")</code></li>
+</ul>
+<p>Use a drop-down list (Data → Data Validation → List) for the Type column so that "Out" is never typed as "out " with a space, which would quietly break SUMIFS.</p>
+
+<h2>Worked example: a stationery wholesaler, November 2026</h2>
+<p>Cost rate is the purchase price before GST. When you claim input tax credit, the GST you paid comes back to you, so most accountants value stock at the pre-GST cost.</p>
+<table>
+<thead><tr><th>Item</th><th>Opening</th><th>Inward</th><th>Outward</th><th>Lost / samples</th><th>Closing</th><th>Cost rate (₹)</th><th>Closing value (₹)</th></tr></thead>
+<tbody>
+<tr><td>A4 paper (ream)</td><td>120</td><td>300</td><td>340</td><td>5 (damaged)</td><td>75</td><td>210</td><td>15,750</td></tr>
+<tr><td>Ball pen (box of 50)</td><td>40</td><td>100</td><td>110</td><td>2 (free samples)</td><td>28</td><td>180</td><td>5,040</td></tr>
+<tr><td>Long notebook (dozen)</td><td>60</td><td>150</td><td>175</td><td>0</td><td>35</td><td>420</td><td>14,700</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td></td><td></td><td></td><td></td><td></td><td><strong>35,490</strong></td></tr>
+</tbody>
+</table>
+<p>Check the first row: 120 + 300 − 340 − 5 = 75 reams. At ₹210 each, that is ₹15,750.</p>
+<p>The 5 damaged reams and 2 sample boxes are exactly the quantities Section 17(5)(h) is about. Say the paper was bought at 18% GST: the credit tied to the damaged reams is 5 × ₹210 × 18% = ₹189. If you had already claimed that credit when you booked the purchase, talk to your accountant about reversing it in your return.</p>
+
+<h2>Monthly routine that keeps the register honest</h2>
+<ol>
+<li>Enter every purchase bill and sales invoice on the Transactions sheet the same day.</li>
+<li>Book damage, expiry and samples as soon as they happen, with a short note.</li>
+<li>At month end, physically count your top 20 items and compare with the closing quantity.</li>
+<li>Investigate any difference before you file the month's returns, not at year end.</li>
+<li>Carry this month's closing quantity forward as next month's opening.</li>
+</ol>
+
+<h2>Ready-made option</h2>
+<p>If you would rather not build the sheets and formulas yourself, the <a href="stock-register-excel-gst.html">Stock &amp; Inventory Register (GST) Excel template</a> has the transaction sheet, item summary, HSN and GST columns, the separate lost/sample column and reorder alerts already set up. To raise the sales invoices that feed it, start with the <a href="index.html#free">free GST Invoice Lite template</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Is a stock register compulsory under GST?</h3>
+<p>Yes, for regular registered persons. Section 35(1) lists "stock of goods" among the accounts to be kept, and Rule 56(2) lists the details. Composition taxpayers under section 10 are excluded from this stock account requirement.</p>
+<h3>Can I keep the stock register in Excel instead of accounting software?</h3>
+<p>Yes. Section 35 allows accounts to be kept in electronic form. Keep regular backups and preserve the files for 72 months from the due date of that year's annual return.</p>
+<h3>Should closing stock be valued with or without GST?</h3>
+<p>If you claim input tax credit on the purchases, value stock at the cost before GST, because that GST is recovered through credit. If you cannot claim credit (for example on goods where credit is blocked), the GST becomes part of your cost.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter8/section35_v1.00.html">CBIC: Section 35, CGST Act (accounts and other records)</a></li>
+<li><a href="https://cleartax.in/s/cgst-rules-chapter-7-accounts-and-records">ClearTax: CGST Rules Chapter 7, Rule 56 (maintenance of accounts)</a></li>
+<li><a href="https://cbic-gst.gov.in/hindi/pdf/e-version-gst-fliers/eflier-accts-records21062017.pdf">CBIC GST flier: Accounts and records (stock account details, 72-month retention)</a></li>
+<li><a href="https://www.caclubindia.com/articles/itc-restrictions-under-section-175h-of-cgst-act-key-clarifications-and-contradictory-judgments-53005.asp">CAclubindia: ITC restrictions under Section 17(5)(h)</a></li>
+</ul>
+<p class="disclaimer"><em>Verify against official notifications before filing. Not tax advice.</em></p>
+</article>
+
+<div class="cta-box"><b>Save time with a ready-made template</b><p>Stock &amp; Inventory Register (GST): sample data, Start Here sheet, works in Excel and Google Sheets.</p><a class="btn warm" href="stock-register-excel-gst.html">See the template</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Templates</h4><ul><li><a href="gst-billing-excel-template.html">GST Invoice & Billing</a></li><li><a href="cash-book-ledger-excel.html">Cash Book & Party Ledger</a></li><li><a href="tds-register-excel-2026-27.html">TDS Register</a></li><li><a href="budget-emi-planner-excel.html">Personal Budget & EMI Calculator</a></li><li><a href="ca-inter-study-planner-excel.html">CA Inter Study Planner</a></li><li><a href="stock-register-excel-gst.html">Stock & Inventory Register</a></li><li><a href="gstr-2b-reconciliation-excel.html">GSTR-2B Reconciliation</a></li><li><a href="msme-45-day-payment-tracker-excel.html">MSME 45-Day Payment Tracker</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by S Sumanth, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<dialog id="payDlg" class="pay">
+<button class="x" id="payClose" type="button" aria-label="Close">×</button>
+<p class="eyebrow">Pay by UPI</p>
+<h3 id="payName"></h3>
+<div class="amt" id="payAmt"></div>
+<ol>
+<li><a class="btn" id="payUpi" href="#">Pay with GPay / PhonePe / Paytm</a><span class="note">Or pay to UPI ID <b id="payId"></b> <button class="btn ghost sm" id="payCopy" type="button">Copy UPI ID</button></span></li>
+<li><a class="btn warm" id="payWa" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a><span class="note">Your download link comes on WhatsApp within a few hours (10 am – 10 pm).</span></li>
+</ol>
+</dialog>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  var O = K.offer || {}, live = O.ends && Date.now() <= new Date(O.ends).getTime(), left = live ? Math.max(0, O.left || 0) : 0;
+  var rs = function(n){ return "₹" + Number(n).toLocaleString("en-IN"); }, bar = document.getElementById("offerBar");
+  if (bar) { if (!live) bar.remove(); else if (!left) document.getElementById("offerEarly").remove(); else document.getElementById("offerLeft").textContent = left; }
+  var pick = function(d){ return !live ? d.base : (left && d.early ? d.early : d.sale); };
+  document.querySelectorAll("[data-pp]").forEach(function(el){
+    var d = el.dataset, p = pick(d);
+    var tag = !live ? "" : (left && d.early ? "First " + left + " buyers · then " + rs(d.sale) + " till 31 Dec" : "Launch offer: 20% off till 31 Dec");
+    el.innerHTML = rs(p) + (live ? ' <s class="was">' + rs(d.base) + '</s> <span class="otag">' + tag + '</span>' : "") + " <small>" + d.small + "</small>";
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    if (!a.dataset.base) return; var p = pick(a.dataset);
+    a.dataset.price = p; a.textContent = a.dataset.label + " · " + rs(p);
+  });
+  document.querySelectorAll("[data-tp]").forEach(function(td){
+    if (!live) td.innerHTML = rs(td.dataset.base);
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "#"; a.addEventListener("click", function(e){ e.preventDefault(); openPay(a.dataset.name, a.dataset.price); }); }
+  });
+  var dlg = document.getElementById("payDlg");
+  function openPay(name, price){
+    var upi = "upi://pay?pa=" + encodeURIComponent(K.upi) + "&pn=" + encodeURIComponent("Kanakku Sheets") + "&am=" + price + ".00&cu=INR&tn=" + encodeURIComponent(name);
+    document.getElementById("payName").textContent = name;
+    document.getElementById("payAmt").textContent = "₹" + Number(price).toLocaleString("en-IN");
+    document.getElementById("payUpi").href = upi;
+    document.getElementById("payId").textContent = K.upi;
+    document.getElementById("payWa").href = wa("Hi, I paid ₹" + price + " by UPI for " + name + ". Payment screenshot attached. My email: ");
+    document.getElementById("payCopy").textContent = "Copy UPI ID";
+    dlg.showModal();
+  }
+  document.getElementById("payCopy").addEventListener("click", function(){
+    var b = this; navigator.clipboard.writeText(K.upi).then(function(){ b.textContent = "Copied"; }, function(){ b.textContent = K.upi; });
+  });
+  document.getElementById("payClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>
