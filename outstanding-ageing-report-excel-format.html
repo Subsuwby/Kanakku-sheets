@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outstanding and Ageing Report in Excel for Traders: Format, Formulas and a Worked Example (2026) | Kanakku Sheets</title>
+<meta name="description" content="Make a debtors outstanding and ageing report in Excel: columns, due date and bucket formulas, SUMIFS party summary and a worked example in ₹.">
+<link rel="canonical" href="https://subsuwby.github.io/Kanakku-sheets/outstanding-ageing-report-excel-format.html">
+<meta property="og:title" content="Outstanding and Ageing Report in Excel for Traders: Format, Formulas and a Worked Example (2026) | Kanakku Sheets">
+<meta property="og:description" content="Make a debtors outstanding and ageing report in Excel: columns, due date and bucket formulas, SUMIFS party summary and a worked example in ₹.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subsuwby.github.io/Kanakku-sheets/outstanding-ageing-report-excel-format.html">
+<meta name="theme-color" content="#0F4A37">
+<meta name="google-site-verification" content="VyTBWdYrG0YWo4KMHCA8qRo0Wnt52155ubO1iBd_K5U" />
+<meta name="google-site-verification" content="1lYSpRWSPun77ElB4LQMgVEnWXjw2ZNP0IqLtXVt9nQ" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="offer-bar" id="offerBar"><b>Launch offer</b> 20% off all templates till 31 Dec<span id="offerEarly"> · Extra ₹100 off for the first 25 buyers (templates ₹199+): <b id="offerLeft">25</b> left</span></div><header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Outstanding and Ageing Report in Excel for Traders: Format, Formulas and a Worked Example (2026)</nav>
+<div class="doc article"><article>
+<h1>Outstanding and Ageing Report in Excel for Traders: Format, Formulas and a Worked Example (2026)</h1>
+<p class="lead"><strong>Short answer:</strong> An outstanding (ageing) report lists every unpaid bill with its due date and sorts the balance into buckets: Not due, 1-30, 31-60, 61-90 and Over 90 days past due. In Excel you need three formulas: <code>Due date = Bill date + Credit days</code>, <code>Days overdue = As-on date − Due date</code>, and a nested <code>IF</code> that puts each bill in a bucket. A <code>SUMIFS</code> table then gives the party-wise summary.</p>
+
+<h2>Why traders need an ageing report, not just a ledger</h2>
+<p>A party ledger tells you that Lakshmi Traders owes you ₹1,12,000. It does not tell you whether that money is 10 days late or 140 days late. The ageing report answers the questions a wholesaler actually asks on a Monday morning: whom to call first, which customer to stop giving credit to, and how much of the market outstanding is turning into bad debt. Banks also ask for a debtors ageing statement when you apply for or renew a cash credit limit, so keeping one ready saves a last-minute scramble.</p>
+
+<h2>The columns you need</h2>
+<p>Keep one row per unpaid bill (not one row per party). Put the report date, for example 31-12-2026, in a single cell such as <code>M1</code> so that every formula reads from it.</p>
+<ul>
+<li><strong>A: Party name</strong>, spelt the same way every time.</li>
+<li><strong>B: Bill no.</strong> and <strong>C: Bill date</strong>.</li>
+<li><strong>D: Credit days</strong> agreed with that customer (15, 30, 45).</li>
+<li><strong>E: Due date</strong>: <code>=C2+D2</code>.</li>
+<li><strong>F: Bill amount</strong>, <strong>G: Received so far</strong>, <strong>H: Balance</strong>: <code>=F2-G2</code>.</li>
+<li><strong>I: Days overdue</strong>: <code>=$M$1-E2</code>. A negative number means the bill is not yet due.</li>
+<li><strong>J: Bucket</strong>: <code>=IF(H2&lt;=0,"Paid",IF(I2&lt;=0,"Not due",IF(I2&lt;=30,"1-30",IF(I2&lt;=60,"31-60",IF(I2&lt;=90,"61-90","Over 90")))))</code></li>
+</ul>
+<p>You can use <code>TODAY()</code> in place of <code>$M$1</code>, but a fixed as-on date is better: the report you print on 31 December will still show the same figures when your accountant opens it in January.</p>
+
+<h2>Worked example: debtors as on 31-12-2026</h2>
+<table>
+<thead><tr><th>Party</th><th>Bill no.</th><th>Bill date</th><th>Credit days</th><th>Due date</th><th>Balance (₹)</th><th>Days overdue</th><th>Bucket</th></tr></thead>
+<tbody>
+<tr><td>Sri Murugan Stores</td><td>101</td><td>05-12-2026</td><td>30</td><td>04-01-2027</td><td>48,500</td><td>-4</td><td>Not due</td></tr>
+<tr><td>Lakshmi Traders</td><td>87</td><td>10-11-2026</td><td>30</td><td>10-12-2026</td><td>1,12,000</td><td>21</td><td>1-30</td></tr>
+<tr><td>Kaveri Stores</td><td>79</td><td>16-10-2026</td><td>30</td><td>15-11-2026</td><td>64,800</td><td>46</td><td>31-60</td></tr>
+<tr><td>Ganesh Agencies</td><td>72</td><td>01-10-2026</td><td>30</td><td>31-10-2026</td><td>76,250</td><td>61</td><td>61-90</td></tr>
+<tr><td>Sri Murugan Stores</td><td>64</td><td>20-09-2026</td><td>15</td><td>05-10-2026</td><td>35,000</td><td>87</td><td>61-90</td></tr>
+<tr><td>Balaji Enterprises</td><td>41</td><td>15-07-2026</td><td>30</td><td>14-08-2026</td><td>2,05,400</td><td>139</td><td>Over 90</td></tr>
+</tbody>
+</table>
+<p>Bucket totals: Not due ₹48,500; 1-30 days ₹1,12,000; 31-60 days ₹64,800; 61-90 days ₹1,11,250; Over 90 days ₹2,05,400. Total outstanding ₹5,41,950, of which ₹3,16,650 (more than half) is over 60 days late. That single line tells the owner where the collection effort should go this week: Balaji Enterprises first, then Ganesh Agencies and the old Sri Murugan bill.</p>
+
+<h2>Party-wise summary with SUMIFS</h2>
+<p>On a second sheet, list party names down column L (from L5) and bucket names across row 4 (M4 to Q4: Not due, 1-30, 31-60, 61-90, Over 90). In M5 enter:</p>
+<p><code>=SUMIFS($H$2:$H$500,$A$2:$A$500,$L5,$J$2:$J$500,M$4)</code></p>
+<p>Copy it across and down. Note that in <code>SUMIFS</code> the range to add comes first, unlike <code>SUMIF</code>. In the example, Sri Murugan Stores shows ₹48,500 under Not due and ₹35,000 under 61-90, so its total is ₹83,500 even though its latest bill is not yet due. That is exactly the customer who keeps buying while an old bill quietly ages.</p>
+
+<h2>Tips that keep the report honest</h2>
+<ul>
+<li><strong>Adjust part payments bill by bill.</strong> If a customer pays ₹50,000 "on account", apply it to the oldest bill first and update column G. Otherwise the oldest bill keeps showing as fully unpaid.</li>
+<li><strong>Keep credit notes and returns in column G</strong> against the bill they relate to.</li>
+<li><strong>Freeze the as-on date at month end</strong> and save a copy, so you can compare how the Over 90 bucket moves from month to month.</li>
+<li><strong>Add a 45-day flag if you supply as an MSME.</strong> If you are a Udyam-registered micro or small manufacturer or service provider, the MSMED Act limits the buyer's credit period to 45 days and makes a late buyer liable for compound interest at three times the RBI bank rate. A column with <code>=IF(I2+D2&gt;45,"Over 45 days","")</code> (days since the bill, assuming goods were accepted on the bill date) shows which buyers have crossed that limit. Traders are not covered by this protection; see our <a href="msme-45-day-payment-rule-section-37-disallowance.html">MSME 45-day payment rule guide</a>.</li>
+</ul>
+
+<h2>Ageing for companies: the Schedule III format</h2>
+<p>If your business is a company, the notes to the balance sheet must also carry a trade receivables ageing schedule under Schedule III of the Companies Act, 2013 (amended by MCA notification dated 24-03-2021, applicable from financial years starting on or after 1 April 2021). It uses wider buckets counted from the due date of payment: Less than 6 months, 6 months-1 year, 1-2 years, 2-3 years and More than 3 years, with separate rows for undisputed and disputed receivables, each split into considered good and considered doubtful. The same Excel sheet can produce it: just add a second bucket column with those limits (180, 365, 730 and 1,095 days).</p>
+
+<h2>A ready-made option</h2>
+<p>The <a href="cash-book-ledger-excel.html">Trader Cash Book &amp; Ledger</a> template keeps the cash book, party ledgers and outstanding figures in one workbook, so you are not retyping balances into a separate ageing sheet. If you also need simple GST bills, start with the <a href="index.html#free">free GST Invoice Lite</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Should ageing be counted from the bill date or the due date?</h3>
+<p>For collection follow-up, count from the due date, because a bill within its credit period is not late. Schedule III also measures from the due date of payment. Some traders keep a second column from the bill date to see how long money has been with the customer in total.</p>
+<h3>What buckets should a small trader use?</h3>
+<p>Not due, 1-30, 31-60, 61-90 and Over 90 days work for most wholesalers giving 15 to 45 days of credit. If you give long credit, add 91-180 and Over 180.</p>
+<h3>Can I make the same report for creditors (bills I have to pay)?</h3>
+<p>Yes. Use the same columns for purchase bills. For payables to MSME suppliers, also track the 45-day limit, because a late payment affects when you can claim the expense for income tax. The <a href="msme-45-day-payment-tracker-excel.html">MSME 45-Day Payment Tracker</a> is built for that.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.journalofaccountancy.com/issues/2025/mar/doing-accounts-receivable-aging-reports-in-excel/">Journal of Accountancy: Doing accounts receivable aging reports in Excel</a></li>
+<li><a href="https://support.microsoft.com/en-us/excel/sumifs-function">Microsoft Support: SUMIFS function</a></li>
+<li><a href="https://taxguru.in/company-law/amendment-schedule-iii-companies-act-2013.html">TaxGuru: Amendment to Schedule III of the Companies Act, 2013 (trade receivables ageing schedule)</a></li>
+<li><a href="https://treelife.in/finance/receivables-ageing-report-preparation/">Treelife: Receivables ageing report preparation, format and buckets</a></li>
+<li><a href="https://www.dcmsme.gov.in/publications/LegalFramework.pdf">DC-MSME: Legal framework for delayed payments (MSMED Act sections 15-24)</a></li>
+</ul>
+<p class="disclaimer"><em>Verify against official notifications before filing. Not tax advice.</em></p>
+</article>
+
+<div class="cta-box"><b>Save time with a ready-made template</b><p>Trader Cash Book &amp; Ledger: sample data, Start Here sheet, works in Excel and Google Sheets.</p><a class="btn warm" href="cash-book-ledger-excel.html">See the template</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Templates</h4><ul><li><a href="gst-billing-excel-template.html">GST Invoice & Billing</a></li><li><a href="cash-book-ledger-excel.html">Cash Book & Party Ledger</a></li><li><a href="tds-register-excel-2026-27.html">TDS Register</a></li><li><a href="budget-emi-planner-excel.html">Personal Budget & EMI Calculator</a></li><li><a href="ca-inter-study-planner-excel.html">CA Inter Study Planner</a></li><li><a href="stock-register-excel-gst.html">Stock & Inventory Register</a></li><li><a href="gstr-2b-reconciliation-excel.html">GSTR-2B Reconciliation</a></li><li><a href="msme-45-day-payment-tracker-excel.html">MSME 45-Day Payment Tracker</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by S Sumanth, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<dialog id="payDlg" class="pay">
+<button class="x" id="payClose" type="button" aria-label="Close">×</button>
+<p class="eyebrow">Pay by UPI</p>
+<h3 id="payName"></h3>
+<div class="amt" id="payAmt"></div>
+<ol>
+<li><a class="btn" id="payUpi" href="#">Pay with GPay / PhonePe / Paytm</a><span class="note">Or pay to UPI ID <b id="payId"></b> <button class="btn ghost sm" id="payCopy" type="button">Copy UPI ID</button></span></li>
+<li><a class="btn warm" id="payWa" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a><span class="note">Your download link comes on WhatsApp within a few hours (10 am – 10 pm).</span></li>
+</ol>
+</dialog>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  var O = K.offer || {}, live = O.ends && Date.now() <= new Date(O.ends).getTime(), left = live ? Math.max(0, O.left || 0) : 0;
+  var rs = function(n){ return "₹" + Number(n).toLocaleString("en-IN"); }, bar = document.getElementById("offerBar");
+  if (bar) { if (!live) bar.remove(); else if (!left) document.getElementById("offerEarly").remove(); else document.getElementById("offerLeft").textContent = left; }
+  var pick = function(d){ return !live ? d.base : (left && d.early ? d.early : d.sale); };
+  document.querySelectorAll("[data-pp]").forEach(function(el){
+    var d = el.dataset, p = pick(d);
+    var tag = !live ? "" : (left && d.early ? "First " + left + " buyers · then " + rs(d.sale) + " till 31 Dec" : "Launch offer: 20% off till 31 Dec");
+    el.innerHTML = rs(p) + (live ? ' <s class="was">' + rs(d.base) + '</s> <span class="otag">' + tag + '</span>' : "") + " <small>" + d.small + "</small>";
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    if (!a.dataset.base) return; var p = pick(a.dataset);
+    a.dataset.price = p; a.textContent = a.dataset.label + " · " + rs(p);
+  });
+  document.querySelectorAll("[data-tp]").forEach(function(td){
+    if (!live) td.innerHTML = rs(td.dataset.base);
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "#"; a.addEventListener("click", function(e){ e.preventDefault(); openPay(a.dataset.name, a.dataset.price); }); }
+  });
+  var dlg = document.getElementById("payDlg");
+  function openPay(name, price){
+    var upi = "upi://pay?pa=" + encodeURIComponent(K.upi) + "&pn=" + encodeURIComponent("Kanakku Sheets") + "&am=" + price + ".00&cu=INR&tn=" + encodeURIComponent(name);
+    document.getElementById("payName").textContent = name;
+    document.getElementById("payAmt").textContent = "₹" + Number(price).toLocaleString("en-IN");
+    document.getElementById("payUpi").href = upi;
+    document.getElementById("payId").textContent = K.upi;
+    document.getElementById("payWa").href = wa("Hi, I paid ₹" + price + " by UPI for " + name + ". Payment screenshot attached. My email: ");
+    document.getElementById("payCopy").textContent = "Copy UPI ID";
+    dlg.showModal();
+  }
+  document.getElementById("payCopy").addEventListener("click", function(){
+    var b = this; navigator.clipboard.writeText(K.upi).then(function(){ b.textContent = "Copied"; }, function(){ b.textContent = K.upi; });
+  });
+  document.getElementById("payClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>
