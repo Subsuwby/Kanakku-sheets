@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monthly Budget Template for Salaried Employees in Excel: 50-30-20 Split with a ₹1 Lakh Salary Example (2026) | Kanakku Sheets</title>
+<meta name="description" content="Monthly budget template in Excel for salaried employees: 50-30-20 split, SUMIFS formulas and a ₹1 lakh salary example with 2026 PF and tax changes.">
+<link rel="canonical" href="https://subsuwby.github.io/Kanakku-sheets/monthly-budget-template-salaried-excel.html">
+<meta property="og:title" content="Monthly Budget Template for Salaried Employees in Excel: 50-30-20 Split with a ₹1 Lakh Salary Example (2026) | Kanakku Sheets">
+<meta property="og:description" content="Monthly budget template in Excel for salaried employees: 50-30-20 split, SUMIFS formulas and a ₹1 lakh salary example with 2026 PF and tax changes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://subsuwby.github.io/Kanakku-sheets/monthly-budget-template-salaried-excel.html">
+<meta name="theme-color" content="#0F4A37">
+<meta name="google-site-verification" content="VyTBWdYrG0YWo4KMHCA8qRo0Wnt52155ubO1iBd_K5U" />
+<meta name="google-site-verification" content="1lYSpRWSPun77ElB4LQMgVEnWXjw2ZNP0IqLtXVt9nQ" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="offer-bar" id="offerBar"><b>Launch offer</b> 20% off all templates till 31 Dec<span id="offerEarly"> · Extra ₹100 off for the first 25 buyers (templates ₹199+): <b id="offerLeft">25</b> left</span></div><header class="top"><div class="wrap"><a class="logo" href="index.html">Kanakku <span>Sheets</span></a><nav class="main"><a href="index.html#templates">Templates</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+
+<main class="wrap">
+<nav class="crumbs"><a href="index.html">Home</a> › <a href="guides.html">Guides</a> › Monthly Budget Template for Salaried Employees in Excel: 50-30-20 Split with a ₹1 Lakh Salary Example (2026)</nav>
+<div class="doc article"><article>
+<h1>Monthly Budget Template for Salaried Employees in Excel: 50-30-20 Split with a ₹1 Lakh Salary Example (2026)</h1>
+<p class="lead"><strong>Short answer:</strong> Start from your take-home pay (salary after PF, professional tax and TDS), not your CTC. Split it roughly 50% needs, 30% wants and 20% savings, list every expense in one Excel sheet with a Need/Want/Save column, and let <code>SUMIFS</code> show how much of your salary each bucket is eating. For tax year 2026-27, salary up to ₹12.75 lakh pays no income tax under the new regime, and from 17 September 2026 the EPF wage ceiling rose to ₹25,000 a month, so recheck your take-home on the latest payslip before you set the budget.</p>
+
+<h2>Step 1: Find your real take-home pay</h2>
+<p>A budget built on CTC always fails, because CTC includes employer PF, gratuity and other items that never reach your bank account. Take the "net pay" line from your payslip instead. Three deductions usually sit between gross salary and net pay:</p>
+<ul>
+<li><strong>Employee PF:</strong> 12% of your PF wages. The EPFO wage ceiling went up from ₹15,000 to ₹25,000 a month from 17 September 2026, so October 2026 was the first full month under the new limit. If your employer earlier capped PF at ₹15,000, your deduction may have gone up: on PF wages of ₹20,000 it moves from ₹1,800 to ₹2,400 a month. That money is still yours, but it is not spendable this month.</li>
+<li><strong>Professional tax:</strong> deducted in most states; the amount depends on your state and salary slab. Use the figure on your payslip.</li>
+<li><strong>TDS on salary:</strong> under the new regime for tax year 2026-27, the slabs are nil up to ₹4 lakh, then 5%, 10%, 15%, 20%, 25% and 30% in ₹4 lakh steps above that. With the ₹75,000 standard deduction and the rebate, a salary of up to ₹12,75,000 a year ends with zero tax (if you have no other income). Above that, your employer spreads the tax over the months as TDS.</li>
+</ul>
+
+<h2>Step 2: Set up the Excel sheet</h2>
+<p>Use one row per expense and these columns:</p>
+<table>
+<thead><tr><th>Column</th><th>What to enter</th></tr></thead>
+<tbody>
+<tr><td>A: Item</td><td>Rent, groceries, SIP, phone bill…</td></tr>
+<tr><td>B: Bucket</td><td>Need, Want or Save (use Data → Data Validation → List so spellings stay the same)</td></tr>
+<tr><td>C: Planned (₹)</td><td>What you plan to spend this month</td></tr>
+<tr><td>D: Actual (₹)</td><td>What you really spent</td></tr>
+<tr><td>E: Difference (₹)</td><td><code>=C2-D2</code> (negative means you overspent)</td></tr>
+</tbody>
+</table>
+<p>Put your take-home pay in cell H1. Then in H3:H5 use <code>=SUMIFS(D:D,B:B,"Need")</code>, <code>=SUMIFS(D:D,B:B,"Want")</code> and <code>=SUMIFS(D:D,B:B,"Save")</code>. In I3 type <code>=H3/$H$1</code> and drag down to see each bucket as a percentage. Add conditional formatting (Home → Conditional Formatting → Greater Than) to turn I3 red above 50% and I4 red above 30%. Leftover cash is <code>=H1-SUM(H3:H5)</code>.</p>
+
+<h2>Worked example: ₹1,00,000 gross monthly salary</h2>
+<p>Gross salary ₹1,00,000 a month (₹12,00,000 a year, so no income tax under the new regime, assuming no other income). PF wages ₹25,000, so employee PF = 12% × ₹25,000 = ₹3,000. Professional tax is taken as ₹200 here only as an example. Take-home: ₹1,00,000 − ₹3,000 − ₹200 = <strong>₹96,800</strong>.</p>
+<table>
+<thead><tr><th>Bucket</th><th>Items</th><th>Amount (₹)</th><th>% of take-home</th></tr></thead>
+<tbody>
+<tr><td>Needs</td><td>Rent 22,000; groceries 9,000; power, gas, phone, internet 3,500; fuel and transport 4,000; term and health insurance (monthly share) 2,500; two-wheeler loan EMI 7,000</td><td>48,000</td><td>49.6%</td></tr>
+<tr><td>Wants</td><td>Eating out and OTT 5,000; shopping 6,000; travel fund 4,000; functions and gifts 3,000</td><td>18,000</td><td>18.6%</td></tr>
+<tr><td>Savings</td><td>Mutual fund SIP 15,000; emergency fund RD 8,000; PPF 3,000</td><td>26,000</td><td>26.9%</td></tr>
+<tr><td>Buffer</td><td>Unplanned spends, kept in the savings account</td><td>4,800</td><td>5.0%</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>96,800</strong></td><td><strong>100%</strong></td></tr>
+</tbody>
+</table>
+<p>Needs sit just under 50%, so this budget is healthy. If rent goes up by ₹5,000, needs jump to 54.8% and the sheet turns red, telling you to cut wants or find cheaper rent before you touch the SIP. Do not include employer PF or your own PF in the Savings row: it is already deducted before take-home, and counting it again inflates your savings rate.</p>
+
+<h2>Three rules that make the budget stick</h2>
+<ol>
+<li><strong>Pay savings first.</strong> Set the SIP and RD dates to the day after salary credit, so the savings bucket is filled before spending starts.</li>
+<li><strong>Build an emergency fund.</strong> A common target is six months of needs. In the example that is 6 × ₹48,000 = ₹2,88,000. At ₹8,000 a month the RD gets there in three years; send bonuses there to finish sooner.</li>
+<li><strong>Check EMIs before a new loan.</strong> Add the new EMI to the Needs bucket and see whether it stays near 50%. The <a href="emi-formula-in-excel-pmt.html">EMI formula in Excel guide</a> shows how to calculate the EMI with PMT first.</li>
+</ol>
+
+<h2>Skip the setup</h2>
+<p>The <a href="budget-emi-planner-excel.html">Personal Budget &amp; EMI Planner</a> has the Need/Want/Save categories, the SUMIFS totals, the red alerts and a loan EMI calculator with an amortisation schedule ready in one workbook. If you also run a side business and need to raise bills, try the <a href="index.html#free">free GST Invoice Lite</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Should I budget on CTC or in-hand salary?</h3>
+<p>Always in-hand (net) salary. CTC includes the employer's PF share and other benefits you cannot spend each month. Take the net pay from your latest payslip, especially after the PF wage ceiling change in September 2026.</p>
+<h3>Does the 50-30-20 rule work in metro cities?</h3>
+<p>Treat it as a starting point. In Chennai, Mumbai or Bengaluru, rent alone can push needs past 50%. If that happens, trim wants first and try to hold savings at 20% or more, rather than cutting the SIP.</p>
+<h3>Is my salary tax-free if it is ₹12 lakh a year?</h3>
+<p>Under the new regime for tax year 2026-27, a salaried person with ₹12,00,000 gross salary and no other income pays no tax: after the ₹75,000 standard deduction, taxable income is ₹11,25,000, which is fully covered by the rebate. The zero-tax limit for salary is ₹12,75,000. Above that, normal slab tax and 4% cess apply.</p>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li><a href="https://www.zoho.com/in/payroll/academy/taxes-and-compliance/guide-income-tax-india-2026.html">Zoho Payroll: Income tax on salary in India, FY 2025-26 and TY 2026-27</a></li>
+<li><a href="https://www.businesstoday.in/personal-finance/tax/story/rs12-75-lakh-tax-free-under-new-regime-how-to-make-nearly-rs14-80-lakh-income-tax-free-537289-2026-06-16">Business Today: ₹12.75 lakh tax-free under new regime</a></li>
+<li><a href="https://newsonair.gov.in/cabinet-raises-epfo-mandatory-coverage-wage-ceiling-from-%E2%82%B915000-to-%E2%82%B925000/">All India Radio News: EPFO wage ceiling raised from ₹15,000 to ₹25,000</a></li>
+<li><a href="https://www.businesstoday.in/personal-finance/story/epfo-rs25000-ceiling-how-much-pf-will-be-deducted-from-your-salary-from-october-2026-558033-2026-09-27">Business Today: How much PF will be deducted from October 2026</a></li>
+</ul>
+<p class="disclaimer"><em>Verify against official notifications before filing. Not tax advice.</em></p>
+</article>
+
+<div class="cta-box"><b>Save time with a ready-made template</b><p>Personal Budget &amp; EMI Planner: sample data, Start Here sheet, works in Excel and Google Sheets.</p><a class="btn warm" href="budget-emi-planner-excel.html">See the template</a></div>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><h4>Kanakku Sheets</h4><p>Ready-to-use Excel templates for GST, accounts, TDS and personal finance. Made in Chennai.</p></div>
+<div><h4>Templates</h4><ul><li><a href="gst-billing-excel-template.html">GST Invoice & Billing</a></li><li><a href="cash-book-ledger-excel.html">Cash Book & Party Ledger</a></li><li><a href="tds-register-excel-2026-27.html">TDS Register</a></li><li><a href="budget-emi-planner-excel.html">Personal Budget & EMI Calculator</a></li><li><a href="ca-inter-study-planner-excel.html">CA Inter Study Planner</a></li><li><a href="stock-register-excel-gst.html">Stock & Inventory Register</a></li><li><a href="gstr-2b-reconciliation-excel.html">GSTR-2B Reconciliation</a></li><li><a href="msme-45-day-payment-tracker-excel.html">MSME 45-Day Payment Tracker</a></li><li><a href="index.html#free">Free GST Invoice Lite</a></li></ul></div>
+<div><h4>Policies</h4><ul><li><a href="terms.html">Terms and Conditions</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Cancellation and Refund Policy</a></li><li><a href="shipping.html">Shipping and Delivery Policy</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="contact.html">Contact us</a></li><li><a href="mailto:s98670933@gmail.com">s98670933@gmail.com</a></li><li><a href="tel:+919840933403">+91 98409 33403</a></li></ul></div>
+</div>
+<p class="legal">© 2026 Kanakku Sheets, owned and operated by S Sumanth, No. 78, Narayana Mudali Street, Sowcarpet, Chennai, Tamil Nadu 600001, India.</p>
+</div></footer>
+<a class="wa" id="waFloat" href="#">WhatsApp us</a>
+<dialog id="payDlg" class="pay">
+<button class="x" id="payClose" type="button" aria-label="Close">×</button>
+<p class="eyebrow">Pay by UPI</p>
+<h3 id="payName"></h3>
+<div class="amt" id="payAmt"></div>
+<ol>
+<li><a class="btn" id="payUpi" href="#">Pay with GPay / PhonePe / Paytm</a><span class="note">Or pay to UPI ID <b id="payId"></b> <button class="btn ghost sm" id="payCopy" type="button">Copy UPI ID</button></span></li>
+<li><a class="btn warm" id="payWa" href="#" target="_blank" rel="noopener">Send screenshot on WhatsApp</a><span class="note">Your download link comes on WhatsApp within a few hours (10 am – 10 pm).</span></li>
+</ol>
+</dialog>
+<script src="links.js"></script>
+<script>
+(function(){
+  var K = window.KS || {}, wa = function(msg){ return "https://wa.me/" + K.whatsapp + "?text=" + encodeURIComponent(msg); };
+  document.getElementById("waFloat").href = wa("Hi, I have a question about Kanakku Sheets.");
+  var O = K.offer || {}, live = O.ends && Date.now() <= new Date(O.ends).getTime(), left = live ? Math.max(0, O.left || 0) : 0;
+  var rs = function(n){ return "₹" + Number(n).toLocaleString("en-IN"); }, bar = document.getElementById("offerBar");
+  if (bar) { if (!live) bar.remove(); else if (!left) document.getElementById("offerEarly").remove(); else document.getElementById("offerLeft").textContent = left; }
+  var pick = function(d){ return !live ? d.base : (left && d.early ? d.early : d.sale); };
+  document.querySelectorAll("[data-pp]").forEach(function(el){
+    var d = el.dataset, p = pick(d);
+    var tag = !live ? "" : (left && d.early ? "First " + left + " buyers · then " + rs(d.sale) + " till 31 Dec" : "Launch offer: 20% off till 31 Dec");
+    el.innerHTML = rs(p) + (live ? ' <s class="was">' + rs(d.base) + '</s> <span class="otag">' + tag + '</span>' : "") + " <small>" + d.small + "</small>";
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    if (!a.dataset.base) return; var p = pick(a.dataset);
+    a.dataset.price = p; a.textContent = a.dataset.label + " · " + rs(p);
+  });
+  document.querySelectorAll("[data-tp]").forEach(function(td){
+    if (!live) td.innerHTML = rs(td.dataset.base);
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(a){
+    var id = a.dataset.buy, link = (K.pay || {})[id];
+    if (link) { a.href = link; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.href = "#"; a.addEventListener("click", function(e){ e.preventDefault(); openPay(a.dataset.name, a.dataset.price); }); }
+  });
+  var dlg = document.getElementById("payDlg");
+  function openPay(name, price){
+    var upi = "upi://pay?pa=" + encodeURIComponent(K.upi) + "&pn=" + encodeURIComponent("Kanakku Sheets") + "&am=" + price + ".00&cu=INR&tn=" + encodeURIComponent(name);
+    document.getElementById("payName").textContent = name;
+    document.getElementById("payAmt").textContent = "₹" + Number(price).toLocaleString("en-IN");
+    document.getElementById("payUpi").href = upi;
+    document.getElementById("payId").textContent = K.upi;
+    document.getElementById("payWa").href = wa("Hi, I paid ₹" + price + " by UPI for " + name + ". Payment screenshot attached. My email: ");
+    document.getElementById("payCopy").textContent = "Copy UPI ID";
+    dlg.showModal();
+  }
+  document.getElementById("payCopy").addEventListener("click", function(){
+    var b = this; navigator.clipboard.writeText(K.upi).then(function(){ b.textContent = "Copied"; }, function(){ b.textContent = K.upi; });
+  });
+  document.getElementById("payClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+  document.querySelectorAll("[data-free]").forEach(function(a){
+    a.href = K.free ? K.free : wa("Hi, please send me the free GST Invoice Lite template.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+})();
+</script>
+</body>
+</html>
