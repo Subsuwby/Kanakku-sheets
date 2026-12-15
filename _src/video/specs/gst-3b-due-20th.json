@@ -1,0 +1,39 @@
+{
+ "out": "media/short-gst-3b-due-20th.mp4",
+ "pace": "fast",
+ "hook_top": "GSTR-3B DUE 20TH",
+ "hook_lines": [
+  "Sales total",
+  "ready yet?"
+ ],
+ "hook_sub": "Bill in Excel and the month's GST totals add up for you.",
+ "title1": "Every invoice,",
+ "title2": "totalled for you",
+ "screenshot": "img/p1.jpg",
+ "chip": "Month totals ready ✓",
+ "steps_title": "Before the 20th",
+ "steps": [
+  [
+   "Bill each sale",
+   "CGST+SGST or IGST, auto"
+  ],
+  [
+   "Sales register fills",
+   "One row per invoice"
+  ],
+  [
+   "Month summary ready",
+   "By rate: 5%, 18%, 40%"
+  ]
+ ],
+ "list_title1": "No more adding",
+ "list_title2": "bills by hand",
+ "list": [
+  "B2B and B2C marked for you",
+  "Month totals by GST rate",
+  "Sales figures for GSTR-1 and 3B",
+  "Excel, Google Sheets, phone app"
+ ],
+ "product": "GST Billing Kit 2026",
+ "price": "₹299"
+}
