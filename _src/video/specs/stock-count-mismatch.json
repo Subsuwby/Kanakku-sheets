@@ -1,0 +1,53 @@
+{
+ "out": "media/short-stock-count-mismatch.mp4",
+ "pace": "fast",
+ "hook_top": "GODOWN COUNT",
+ "hook_lines": [
+  "Not matching",
+  "your books?"
+ ],
+ "hook_sub": "One SUMIFS formula keeps closing stock right, item by item.",
+ "title1": "Opening + In - Out,",
+ "title2": "per item, in Excel",
+ "screenshot": "img/p6.jpg",
+ "crop": [
+  0,
+  0,
+  560,
+  244
+ ],
+ "chip": "Closing stock ✓",
+ "highlights": [
+  [
+   280,
+   62,
+   530,
+   178
+  ]
+ ],
+ "steps_title": "The formula fix",
+ "steps": [
+  [
+   "SUMIFS by item code",
+   "Total In, total Out"
+  ],
+  [
+   "Closing = Open+In-Out",
+   "One row per item"
+  ],
+  [
+   "Drop-down for In/Out",
+   "A typo like \"out \" breaks it"
+  ]
+ ],
+ "list_title1": "Already built",
+ "list_title2": "for you",
+ "list": [
+  "Closing stock per item",
+  "Reorder alerts in red",
+  "Stock value at cost",
+  "Excel, Google Sheets, phone app"
+ ],
+ "product": "Stock & Inventory Register",
+ "price": "₹249"
+}
