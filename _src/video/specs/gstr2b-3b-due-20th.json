@@ -1,0 +1,31 @@
+{
+ "out": "media/short-gstr2b-3b-due-20th.mp4",
+ "pace": "fast",
+ "hook_top": "GSTR-3B DUE 20TH",
+ "hook_lines": [
+  "ITC not",
+  "matched yet?"
+ ],
+ "hook_sub": "Check your purchases against GSTR-2B before you claim.",
+ "title1": "Books vs GSTR-2B,",
+ "title2": "matched in Excel",
+ "screenshot": "img/p7.jpg",
+ "crop": [0, 0, 620, 176],
+ "chip": "ITC at risk shown ✓",
+ "steps_title": "Before the 20th",
+ "steps": [
+  ["Paste your purchases", "From your books"],
+  ["Paste GSTR-2B B2B rows", "From the portal download"],
+  ["See the mismatches", "Matched, missing, extra"]
+ ],
+ "list_title1": "Then chase",
+ "list_title2": "the right supplier",
+ "list": [
+  "Checked on GSTIN + invoice no.",
+  "ITC at risk, in ₹",
+  "Supplier-wise follow-up list",
+  "Excel, Google Sheets, phone app"
+ ],
+ "product": "GSTR-2B Reconciliation",
+ "price": "₹299"
+}
